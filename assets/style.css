@@ -217,13 +217,6 @@ pre.output { margin: 0; padding: 12px 16px; background: #111827; color: #e5e7eb;
 .lab-go { margin-top: 8px; font-weight: 700; color: var(--accent); }
 
 /* ---------- IDT pages ---------- */
-.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; }
-.fbox { padding: 8px 12px; border: 1px solid #c7d5fb; background: var(--accent-soft); border-radius: 8px; font-size: .88rem;
-        font-weight: 600; text-align: center; line-height: 1.35; }
-.fbox small { font-weight: 400; color: var(--muted); }
-.arrow { color: var(--muted); font-weight: 700; }
-pre.formula { white-space: pre-wrap; }
-table.results td:first-child { font-weight: 600; width: 38%; }
 .qa-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
           color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
 .toggle-ans { cursor: pointer; }
@@ -231,12 +224,12 @@ table.results td:first-child { font-weight: 600; width: 38%; }
 .qa { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin: 0 0 10px; background: #fcfdfe; }
 .qa .q { font-weight: 700; margin: 0 0 6px; }
 .qa .qn { color: var(--accent); }
-.qa .qa-ans { margin: 0; color: #253041; }
+.qa .qa-ans { color: #253041; }
+.qa .qa-ans p { margin: 0 0 8px; }
+.qa .qa-ans .qa-eg { margin: 0; padding: 8px 10px; background: #f3f7ff; border-left: 3px solid var(--accent); border-radius: 6px; font-size: .95rem; }
 .qa-list.hide .qa-ans { display: none; }
 .qa-list.hide .qa { cursor: pointer; }
 .qa-list.hide .qa.show .qa-ans { display: block; }
 @media (max-width: 720px) {
-  .arrow { transform: rotate(90deg); width: 100%; text-align: center; line-height: 1; }
-  .fbox { width: 100%; }
   .lab { padding: 18px; }
 }

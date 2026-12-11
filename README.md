@@ -3,7 +3,7 @@
 A small static website for practical-exam and viva revision. The main link opens a chooser with two labs:
 
 1. **Advanced Algorithms Lab**: Practical Code & Viva Revision (`aa/`)
-2. **Industry 4.0 and Digital Transformation Lab**: Concepts, Key Results & Viva Revision (`idt/`)
+2. **Industry 4.0 and Digital Transformation Lab**: Viva Questions & Answers (`idt/`)
 
 ## Advanced Algorithms Lab
 
@@ -40,9 +40,13 @@ Each program needs only Python 3 and no extra packages: `python3 programs/exp07_
 
 ## Industry 4.0 and Digital Transformation Lab
 
-IDT is a theory subject, so each of its 8 practical pages has: **Aim**, **Key Concepts** (in simple words), a
-**Working & Example** section with the manual's numbers, **Key Results to Remember**, and the **Top 10 Viva
-Questions** with short answers. A "Hide answers" button turns the questions into a self-test.
+IDT is examined by viva only, so each of its 8 practical pages has just questions and answers:
+
+- **Top 10 Viva Questions** (Q1–Q10)
+- **Question Bank from the Manual** (Q11–Q16): the manual's own section 9 viva questions plus its further work
+
+Every answer is in plain English and has an **Example** taken from the manual's numbers. A "Hide answers"
+button in each section turns the questions into a self-test.
 
 | # | Practical |
 |---|-----------|
@@ -61,14 +65,14 @@ Questions** with short answers. A "Hide answers" button turns the questions into
 index.html            chooser: Advanced Algorithms Lab / IDT Lab
 aa/index.html         Advanced Algorithms home (cards, search, complexity summary)
 aa/practicals/*.html  one generated page per algorithm practical
-idt/index.html        IDT home (cards, search, headline results)
+idt/index.html        IDT home (cards, search)
 idt/practicals/*.html one generated page per IDT practical
 practicals/*.html     redirects from the first version's URLs
 programs/*.py         the Python programs (shown on the pages) + all-programs zip
 assets/style.css      styles (no external fonts or libraries)
 assets/app.js         copy-code button and search filter
 tools/content.py      Advanced Algorithms text: aim, theory, examples, complexity, viva
-tools/content_idt.py  IDT text: aim, concepts, examples, key results, top 10 viva Q&A
+tools/content_idt.py  IDT viva text: top 10 questions + manual question bank, each (question, answer, example)
 tools/build.py        builds the HTML; runs each program and checks its output
 tools/test_site.py    runs all programs and checks every link
 ```
@@ -79,7 +83,7 @@ tools/test_site.py    runs all programs and checks every link
 2. Rebuild: `python3 tools/build.py`
    The build runs every program and **stops if the output differs from the manual's expected output**.
    Each page shows the output from that real run.
-3. Test: `python3 tools/test_site.py` (runs all programs, checks every IDT page has 10 viva questions, checks every link)
+3. Test: `python3 tools/test_site.py` (runs all programs, checks every IDT page has 10 viva questions + the question bank, each with an example, checks every link)
 4. Commit and push. GitHub Pages serves the files from the `main` branch.
 
 Syntax highlighting is done at build time with Python's `tokenize` module, so the site loads no JavaScript libraries.

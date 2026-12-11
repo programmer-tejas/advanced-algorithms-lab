@@ -3,7 +3,8 @@
 Usage:  python3 tools/test_site.py
   1. runs each program in programs/ and compares stdout with the manual's output
   2. checks that each program uses no built-in sort for the algorithm it implements
-  3. checks that every IDT practical page exists with exactly 10 viva questions
+  3. checks that every IDT practical page exists with 10 viva questions + the manual's question bank,
+     and that every question has an answer and an example
   4. checks that every local link / asset in all HTML pages exists
 """
 import ast
@@ -41,9 +42,14 @@ pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
 import content_idt  # noqa: E402
 for p in content_idt.PRACTICALS:
     page = ROOT / "idt" / "practicals" / f'{p["slug"]}.html'
-    if not page.exists() or len(p["viva"]) != 10:
+    want = len(p["viva"]) + len(p["bank"])
+    html = page.read_text() if page.exists() else ""
+    ok = (len(p["viva"]) == 10 and len(p["bank"]) >= 5
+          and all(len(t) == 3 and all(x.strip() for x in t) for t in p["viva"] + p["bank"])
+          and html.count('class="qa"') == want and html.count('class="qa-eg"') == want)
+    if not ok:
         fail += 1
-        print(f"FAIL IDT page {p['slug']}: missing or not 10 viva questions")
+        print(f"FAIL IDT page {p['slug']}: missing page, wrong question count, or a question without answer/example")
 for page in pages:
     text = page.read_text()
     for ref in re.findall(r'(?:href|src)="([^"#:]+)(?:#[^"]*)?"', text):

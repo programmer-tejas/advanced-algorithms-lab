@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Industry 4.0 and Digital Transformation Lab</title>
-<meta name="description" content="Industry 4.0 and Digital Transformation lab: key concepts, results and top 10 viva questions for each practical.">
+<meta name="description" content="Industry 4.0 and Digital Transformation lab: viva questions with easy answers and examples for each practical.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ELAB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
@@ -14,21 +14,22 @@
   <div class="wrap">
     <a class="all-labs" href="../index.html">← All labs</a>
     <h1>Industry 4.0 and Digital Transformation Lab</h1>
-    <p class="sub">Concepts, Key Results &amp; Viva Revision</p>
-    <p class="hero-note">8 practicals from the lab manual · Aim · Key concepts · Example · Key results · Top 10 viva questions</p>
+    <p class="sub">Viva Questions &amp; Answers</p>
+    <p class="hero-note">8 practicals from the lab manual · Top 10 viva questions each · Easy answers with an example for every question</p>
   </div>
 </header>
 <main class="wrap">
   <div class="search-row">
     <label for="q" class="sr-only">Search practicals</label>
-    <input id="q" type="search" placeholder="Search practicals… e.g. MQTT, PLC, digital twin, OEE, 06" autocomplete="off">
+    <input id="q" type="search" placeholder="Search practicals or questions… e.g. MQTT, PLC, digital twin, OEE, 06" autocomplete="off">
     <span id="count" class="count" aria-live="polite">8 practicals</span>
   </div>
-  <p class="manual-note">Each practical page has the aim, key concepts in simple words, a worked example with the
-  manual's numbers, key results to remember, and the <strong>top 10 viva questions</strong> with short answers.
-  Tip: search also matches viva questions, e.g. “QoS”, “OEE”, “Merkle”, “NPV”.</p>
+  <p class="manual-note">This subject is viva-only, so each practical page has just questions and answers:
+  the <strong>top 10 viva questions</strong>, then the <strong>manual's own question bank</strong> (128 questions in
+  all). Every answer is in plain English with an <strong>example</strong> from the manual. Use “Hide answers” to test
+  yourself. Search also matches questions, e.g. “QoS”, “OEE”, “Merkle”, “NPV”.</p>
   <div id="grid" class="grid">
-<a class="pcard" href="practicals/p01-iiot-mqtt-sensor-network.html" data-search="01 1 practical iiot sensor network over mqtt with real-time visualisation iiot · mqtt iiot mqtt broker publish subscribe qos retain last will lwt topic wildcard hysteresis dashboard sensor dht22 what is iiot? name its layers. what is mqtt and how does publish/subscribe work? why is mqtt preferred over http for shop-floor telemetry? explain qos 0, 1 and 2. which one did you use and why? what is a topic? what do the wildcards + and # mean? what does the retained flag do? what is last will and testament (lwt)? what is hysteresis in alarms and why is it needed? why did 30 samples give 60 messages? what was the result and why did humidity not raise an alarm?">
+<a class="pcard" href="practicals/p01-iiot-mqtt-sensor-network.html" data-search="01 1 practical iiot sensor network over mqtt with real-time visualisation iiot · mqtt iiot mqtt broker publish subscribe qos retain last will lwt topic wildcard hysteresis dashboard sensor dht22 what is iiot? name its layers. what is mqtt and how does publish/subscribe work? why is mqtt preferred over http for shop-floor data? what are qos 0, 1 and 2? which did you use and why? what is a topic? what do the wildcards + and # mean? what does the retained flag do? what is last will and testament (lwt)? what is hysteresis in alarms and why is it needed? why did 30 samples produce 60 messages? what was the result? why did humidity not raise an alarm? why is mqtt preferred over http for shop-floor telemetry? what is the difference between qos 0, 1 and 2? what does the retained flag do? how does the last will work? why use a wildcard subscription? what further work can be done on this practical?">
   <span class="pnum">01</span>
   <span class="pbody">
     <small>Practical 01</small>
@@ -37,7 +38,7 @@
     <span class="tag tag-iiot-mqtt">IIoT · MQTT</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p02-plc-ladder-logic.html" data-search="02 2 practical plc ladder logic for a conveyor and a traffic light automation · plc plc ladder logic scan cycle seal-in holding circuit normally open closed no nc coil set reset ton timer conveyor traffic light iec 61131 openplc what is a plc? what is the plc scan cycle and why does it matter? what is ladder logic? explain no, nc contact and coil. what is a seal-in (holding) circuit? why are stop and e-stop wired normally-closed? how does a ton timer work? why use it for the jam sensor? what is the difference between a coil and set/reset coils? how is the traffic-light sequence built, and how do you ensure only one lamp is on? why does rung order matter? why was the ladder simulated in python? how does it map to a real plc?">
+<a class="pcard" href="practicals/p02-plc-ladder-logic.html" data-search="02 2 practical plc ladder logic for a conveyor and a traffic light automation · plc plc ladder logic scan cycle seal-in holding circuit normally open closed no nc coil set reset ton timer conveyor traffic light iec 61131 openplc what is a plc? what is the plc scan cycle and why does it matter? what is ladder logic? explain no contact, nc contact and coil. what is a seal-in (holding) circuit? why are stop and emergency stop wired normally-closed? how does a ton timer work? why use it for the jam sensor? what is the difference between a normal coil and set/reset coils? how does the traffic light work, and how do you make sure only one lamp is on? why does rung order matter? why did you simulate the plc in python? how does it map to a real plc? what is the plc scan cycle and why does it matter? why is the motor contact placed in parallel with the start button? why use a normally-closed contact for stop and e-stop? how does the ton timer work? how do you guarantee only one traffic lamp is on? what further work can be done on this practical?">
   <span class="pnum">02</span>
   <span class="pbody">
     <small>Practical 02</small>
@@ -46,7 +47,7 @@
     <span class="tag tag-automation-plc">Automation · PLC</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p03-predictive-maintenance-cmapss.html" data-search="03 3 practical predictive maintenance on nasa c-mapss with machine learning ai/ml · rul predictive maintenance nasa cmapss c-mapss fd001 rul remaining useful life machine learning random forest gradient boosting linear regression rmse mae r2 nasa score leakage feature engineering what is predictive maintenance? how is it different from preventive maintenance? what is rul and why is it a regression problem? what is the c-mapss fd001 dataset? why cap rul at 125 cycles? what features did you create and why? why split the data by engine and not by row? which models did you compare and which was selected? explain rmse, mae and r². why is the nasa score asymmetric? which feature was most important and what are the model&#x27;s limits?">
+<a class="pcard" href="practicals/p03-predictive-maintenance-cmapss.html" data-search="03 3 practical predictive maintenance on nasa c-mapss with machine learning ai/ml · rul predictive maintenance nasa cmapss c-mapss fd001 rul remaining useful life machine learning random forest gradient boosting linear regression rmse mae r2 nasa score leakage feature engineering what is predictive maintenance? how is it different from preventive maintenance? what is rul and why is it a regression problem? what is the nasa c-mapss fd001 dataset? why did you cap rul at 125 cycles? what features did you create and why? why split the data by engine and not by row? which models did you compare, and which one was selected? explain rmse, mae and r². why is the nasa score asymmetric? what are the limitations of your model? what is remaining useful life and why is it a regression problem? why cap rul at 125 cycles? why split by engine rather than by row? why is the nasa score asymmetric? what are the limits of this model? what further work can be done on this practical?">
   <span class="pnum">03</span>
   <span class="pbody">
     <small>Practical 03</small>
@@ -55,7 +56,7 @@
     <span class="tag tag-ai-ml-rul">AI/ML · RUL</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p04-digital-twin-cnc-spindle.html" data-search="04 4 practical digital twin dashboard for a cnc spindle digital twin digital twin digital shadow simulation cnc spindle thermal model residual wear observer health rul dashboard kalman what is a digital twin? difference between simulation, digital shadow and digital twin? explain the lumped thermal model. why does the twin predict before reading the sensor? what is the residual and what does a large positive residual mean? why is the correction gain 0.35 and not 1.0? how is bearing wear estimated without a wear sensor? how are health and rul calculated? what was the result? how did you validate the twin? what would a production digital twin add?">
+<a class="pcard" href="practicals/p04-digital-twin-cnc-spindle.html" data-search="04 4 practical digital twin dashboard for a cnc spindle digital twin digital twin digital shadow simulation cnc spindle thermal model residual wear observer health rul dashboard kalman filter what is a digital twin? what is the difference between a simulation, a digital shadow and a digital twin? explain the lumped thermal model. why does the twin predict before reading the sensor? what is the residual and what does a large residual mean? why is the correction gain 0.35 and not 1.0? how is bearing wear estimated without a wear sensor? why do you filter the wear estimate? how are health and rul calculated? what was the final result? what would a real (production) digital twin add? what is the difference between a digital shadow and a digital twin? why predict before reading the sensor? how is bearing wear estimated without a wear sensor? why is the correction gain 0.35 and not 1.0? what would a production twin add? what further work can be done on this practical?">
   <span class="pnum">04</span>
   <span class="pbody">
     <small>Practical 04</small>
@@ -64,7 +65,7 @@
     <span class="tag tag-digital-twin">Digital twin</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p05-edge-computing-digital-twin.html" data-search="05 5 practical edge-computing digital twin with predictive analytics for a production line edge · twin · ml edge computing cloud latency bandwidth digital twin production line press weld paint random forest rul oee buffer smoothing bottleneck what is edge computing? why run inference at the edge instead of the cloud? what are the trade-offs (disadvantages) of edge deployment? how is the work split between edge and cloud? why use an 8-cycle rolling buffer instead of the whole history? why one random forest for all three stations? why smooth the rul prediction? how is line rul computed and why the minimum? what is oee? what value did you get? how was the 78.1 % data reduction calculated?">
+<a class="pcard" href="practicals/p05-edge-computing-digital-twin.html" data-search="05 5 practical edge-computing digital twin with predictive analytics for a production line edge · twin · ml edge computing cloud latency bandwidth digital twin production line press weld paint random forest rul oee buffer smoothing bottleneck what is edge computing? why run the prediction at the edge instead of the cloud? what are the disadvantages of edge computing? what does the edge do and what does the cloud do? why keep only the last 8 cycles in the buffer? why one random forest model for all three stations? why do you smooth the rul prediction? what are the status bands, and how is line rul calculated? what is oee? what value did you get? how did you calculate the 78.1 % data reduction? why run inference at the edge instead of the cloud? what is the trade-off of edge deployment? why use a rolling buffer instead of the whole history? how is the line rul computed? what does oee tell a plant manager that rul does not? what further work can be done on this practical?">
   <span class="pnum">05</span>
   <span class="pbody">
     <small>Practical 05</small>
@@ -73,7 +74,7 @@
     <span class="tag tag-edge-twin-ml">Edge · Twin · ML</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p06-blockchain-traceability.html" data-search="06 6 practical blockchain-based product traceability from raw material to retail blockchain blockchain traceability supply chain hash sha-256 merkle root proof of work nonce difficulty signature hmac ecdsa smart contract chaincode state machine tamper what is blockchain and why use it for traceability? what does a block contain? how does hash chaining make tampering evident? what is a merkle root and why use it? what is proof of work? what difficulty did you use? why sign transactions? hmac vs ecdsa? what is a smart contract / chaincode here? difference between a hash chain and a blockchain? explain your tamper demonstration. public vs permissioned blockchain — what would you use in industry?">
+<a class="pcard" href="practicals/p06-blockchain-traceability.html" data-search="06 6 practical blockchain-based product traceability from raw material to retail blockchain blockchain traceability supply chain hash sha-256 merkle root proof of work nonce difficulty signature hmac ecdsa smart contract chaincode state machine tamper permissioned what is blockchain and why use it for traceability? what does a block contain? how does hash chaining make tampering evident? what is a merkle root and why is it used? what is proof of work? what difficulty did you use? why are transactions signed? hmac vs ecdsa? what is a smart contract (chaincode) in your practical? what is the difference between a hash chain and a blockchain? explain your tamper test. public vs permissioned blockchain: which would you use in industry? what is the difference between a hash chain and a blockchain? why use a merkle root instead of hashing the concatenated transactions? what does proof of work actually prove? why is the product lifecycle a state machine? what would you change for a real deployment? what further work can be done on this practical?">
   <span class="pnum">06</span>
   <span class="pbody">
     <small>Practical 06</small>
@@ -82,7 +83,7 @@
     <span class="tag tag-blockchain">Blockchain</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p07-smart-manufacturing-monitoring.html" data-search="07 7 practical end-to-end smart-manufacturing monitoring with cloud dashboard and anomaly alerts iiot · cloud · oee smart manufacturing monitoring cloud dashboard anomaly alert z-score threshold cooldown oee isa-95 mqtt shopfloor cnc press compressor what is smart manufacturing? explain your end-to-end chain. what are the isa-95 layers? why use the topic shopfloor/+/telemetry? what is a z-score and how is it used for anomaly detection? why use both static limits and z-score? what is the alert cooldown? is it the same as debouncing? what is oee and how did you compute it? why is the line oee only 0.330? why was the press detected late and the compressor early? why separate the alert engine from the dashboard?">
+<a class="pcard" href="practicals/p07-smart-manufacturing-monitoring.html" data-search="07 7 practical end-to-end smart-manufacturing monitoring with cloud dashboard and anomaly alerts iiot · cloud · oee smart manufacturing monitoring cloud dashboard anomaly alert z-score threshold limit cooldown debounce oee isa-95 mqtt shopfloor cnc press compressor what is smart manufacturing? explain your end-to-end system. what are the isa-95 levels? why use the topic shopfloor/+/telemetry? what is a z-score and how did you use it? why use both fixed limits and the z-score? what is the alert cooldown? is it the same as debouncing? what is oee and how did you calculate it? why is the line oee only 0.330? why was the press fault detected late and the compressor fault early? why keep the alert engine separate from the dashboard? why separate the alert engine from the dashboard? why use a rolling z-score instead of only fixed limits? what does the cooldown do and what does it risk? how is oee calculated and what are its limits? what would you add before a real deployment? what further work can be done on this practical?">
   <span class="pnum">07</span>
   <span class="pbody">
     <small>Practical 07</small>
@@ -91,7 +92,7 @@
     <span class="tag tag-iiot-cloud-oee">IIoT · Cloud · OEE</span>
   </span>
 </a>
-<a class="pcard" href="practicals/p08-digital-maturity-rami-roi.html" data-search="08 8 practical digital-maturity assessment, rami 4.0 risk mapping and transformation roi strategy · risk · roi digital maturity assessment transformation rami 4.0 cybersecurity risk roadmap roi npv irr payback sensitivity sme acatech impuls what is digital transformation and a digital-maturity assessment? how was the maturity score calculated? why target level 3 and not level 5? how is the priority score computed? what is rami 4.0? how did you map and score cyber risks? explain the roadmap. why is security in phase 1? what is npv and why discount at 12 %? what are irr and payback? what did you get? what is sensitivity analysis and what could make the roi fail?">
+<a class="pcard" href="practicals/p08-digital-maturity-rami-roi.html" data-search="08 8 practical digital-maturity assessment, rami 4.0 risk mapping and transformation roi strategy · risk · roi digital maturity assessment transformation rami 4.0 cybersecurity risk roadmap roi npv irr payback sensitivity sme priority what is digital transformation and a digital-maturity assessment? how was the maturity score calculated? why target maturity level 3 and not level 5? how is the priority score calculated? what is rami 4.0? how did you map and score the cyber risks? explain the roadmap. why is security in phase 1? what is npv and why use a 12 % discount rate? what are irr and payback? what values did you get? what is sensitivity analysis? what could make the roi case fail? why not target maturity level 5? how is the priority score computed and why weight it? what is rami 4.0 and why use it for risk mapping? why discount at 12 % and not at the cost of debt? what could make the roi case fail? what further work can be done on this practical?">
   <span class="pnum">08</span>
   <span class="pbody">
     <small>Practical 08</small>
@@ -102,13 +103,7 @@
 </a>
   </div>
   <p id="empty" class="empty" hidden>No practical matches your search.</p>
-  <section class="card summary">
-    <h2>Headline result of each practical</h2>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>#</th><th>Practical</th><th>Domain</th><th>Key result</th></tr></thead>
-      <tbody><tr><td><a href="practicals/p01-iiot-mqtt-sensor-network.html">01</a></td><td>IIoT Sensor Network over MQTT</td><td>IIoT · MQTT</td><td>Messages received: 60 (30 temperature + 30 humidity)</td></tr><tr><td><a href="practicals/p02-plc-ladder-logic.html">02</a></td><td>PLC Ladder Logic</td><td>Automation · PLC</td><td>Scan period: 50 ms (conveyor 200 scans = 10 s, traffic 400 scans = 20 s)</td></tr><tr><td><a href="practicals/p03-predictive-maintenance-cmapss.html">03</a></td><td>Predictive Maintenance (NASA C-MAPSS)</td><td>AI/ML · RUL</td><td>Selected model: Random Forest, 250 trees (best validation RMSE 17.508)</td></tr><tr><td><a href="practicals/p04-digital-twin-cnc-spindle.html">04</a></td><td>Digital Twin of a CNC Spindle</td><td>Digital twin</td><td>Final health / RUL: 24.7 % / 20 cycles</td></tr><tr><td><a href="practicals/p05-edge-computing-digital-twin.html">05</a></td><td>Edge-Computing Digital Twin</td><td>Edge · Twin · ML</td><td>Model validation: RMSE 12.98 cycles, MAE 8.14 cycles (96 train / 24 validation units)</td></tr><tr><td><a href="practicals/p06-blockchain-traceability.html">06</a></td><td>Blockchain Product Traceability</td><td>Blockchain</td><td>Chain: 4 blocks (genesis + 3), 9 transactions, difficulty 3</td></tr><tr><td><a href="practicals/p07-smart-manufacturing-monitoring.html">07</a></td><td>End-to-End Smart-Manufacturing Monitoring</td><td>IIoT · Cloud · OEE</td><td>Messages: 180 (60 samples × 3 machines, 0.18 s interval)</td></tr><tr><td><a href="practicals/p08-digital-maturity-rami-roi.html">08</a></td><td>Digital Maturity, RAMI 4.0 and ROI</td><td>Strategy · Risk · ROI</td><td>Maturity: 2.34 / 5 — Developing (target 3.0)</td></tr></tbody>
-    </table></div>
-  </section>
+  
 </main>
 <footer class="foot"><div class="wrap">Industry 4.0 and Digital Transformation Lab · Viva Revision · Content based on the IDT laboratory manual (Practicals 01–08).</div></footer>
 <script src="../assets/app.js" defer></script>

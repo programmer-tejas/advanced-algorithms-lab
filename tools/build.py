@@ -288,35 +288,40 @@ def aa_index():
 
 
 # ------------------------------------------------------------ IDT
+def qa_items(rows, first):
+    return "".join(
+        f'<li class="qa"><p class="q"><span class="qn">Q{n}.</span> {q}</p>'
+        f'<div class="qa-ans"><p>{a}</p><p class="qa-eg"><strong>Example:</strong> {eg}</p></div></li>'
+        for n, (q, a, eg) in enumerate(rows, start=first))
+
+
+def qa_section(sid, letter, heading, note, rows, first):
+    return f"""<section id="{sid}" class="card"><h2><span class="sec">{letter}</span>{heading}</h2>
+    <div class="qa-bar"><span>{note}</span>
+      <button type="button" class="toggle-ans dl-btn" aria-pressed="false">Hide answers (self-test)</button></div>
+    <ol class="qa-list">{qa_items(rows, first)}</ol>
+  </section>"""
+
+
 def idt_practical_page(i, p):
     items = IDT.PRACTICALS
     prev_p, next_p = neighbours(items, i)
-    results = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in p["results"])
-    qa = "".join(f'<li class="qa"><p class="q"><span class="qn">Q{n}.</span> {q}</p><p class="qa-ans">{a}</p></li>'
-                 for n, (q, a) in enumerate(p["viva"], start=1))
+    nv, nb = len(p["viva"]), len(p["bank"])
     title = f'Practical {p["num"]} · {p["short"]} — {IDT.SUBJECT["title"]}'
-    return head(title, "../../", f'{p["title"]}: aim, key concepts, example, key results and top 10 viva questions.') + f"""<body id="top">
+    return head(title, "../../", f'{p["title"]}: top 10 viva questions and the manual\'s question bank, '
+                "with easy answers and an example for each.") + f"""<body id="top">
 {topbar(prev_p, next_p, f"{i + 1} of {len(items)}", "IDT")}
 <main class="wrap page">
   <div class="page-head">
     <div class="eyebrow">{p["label"]} {kind_tag(p["kind"])}</div>
     <h1>{p["title"]}</h1>
     <nav class="jump" aria-label="Sections">
-      <a href="#aim">Aim</a><a href="#concepts">Concepts</a><a href="#example">Example</a>
-      <a href="#results">Key Results</a><a href="#viva">Top 10 Viva</a>
+      <a href="#viva">Top 10 Viva (Q1–Q{nv})</a><a href="#bank">Manual Question Bank (Q{nv + 1}–Q{nv + nb})</a>
     </nav>
   </div>
-  <section id="aim" class="card"><h2><span class="sec">A</span>Aim</h2><p>{p["aim"]}</p></section>
-  <section id="concepts" class="card"><h2><span class="sec">B</span>Key Concepts</h2>{p["concepts"]}</section>
-  <section id="example" class="card"><h2><span class="sec">C</span>Working &amp; Example</h2>{p["example"]}</section>
-  <section id="results" class="card"><h2><span class="sec">D</span>Key Results to Remember</h2>
-    <div class="tbl-wrap"><table class="results"><tbody>{results}</tbody></table></div>
-  </section>
-  <section id="viva" class="card"><h2><span class="sec">E</span>Top 10 Viva Questions</h2>
-    <div class="qa-bar"><span>Short, easy answers with examples from the manual.</span>
-      <button type="button" class="toggle-ans dl-btn" aria-pressed="false">Hide answers (self-test)</button></div>
-    <ol class="qa-list">{qa}</ol>
-  </section>
+  {qa_section("viva", "A", "Top 10 Viva Questions", "Easy answers, each with an example from the manual.", p["viva"], 1)}
+  {qa_section("bank", "B", "Question Bank from the Manual",
+              "The manual's own viva questions (section 9) and further work, answered the same easy way.", p["bank"], nv + 1)}
   {pager(prev_p, next_p, "Practical")}
   <p class="back-bottom"><a href="../index.html">← Back to Home</a> · <a href="#top">Top ↑</a></p>
 </main>
@@ -327,26 +332,18 @@ def idt_index():
     items = IDT.PRACTICALS
     cards = [card(f'practicals/{p["slug"]}.html', p,
                   " ".join([p["num"], str(int(p["num"])), "practical", p["title"], p["kind"], p["keywords"],
-                            " ".join(q for q, _ in p["viva"])]))
+                            " ".join(q for q, _, _ in p["viva"] + p["bank"])]))
              for p in items]
-    rows = "".join(
-        f'<tr><td><a href="practicals/{p["slug"]}.html">{p["num"]}</a></td><td>{p["short"]}</td><td>{p["kind"]}</td>'
-        f'<td>{p["results"][0][0]}: {p["results"][0][1]}</td></tr>' for p in items)
-    top = """<p class="manual-note">Each practical page has the aim, key concepts in simple words, a worked example with the
-  manual's numbers, key results to remember, and the <strong>top 10 viva questions</strong> with short answers.
-  Tip: search also matches viva questions, e.g. “QoS”, “OEE”, “Merkle”, “NPV”.</p>"""
-    bottom = f"""<section class="card summary">
-    <h2>Headline result of each practical</h2>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>#</th><th>Practical</th><th>Domain</th><th>Key result</th></tr></thead>
-      <tbody>{rows}</tbody>
-    </table></div>
-  </section>"""
+    total = sum(len(p["viva"]) + len(p["bank"]) for p in items)
+    top = f"""<p class="manual-note">This subject is viva-only, so each practical page has just questions and answers:
+  the <strong>top 10 viva questions</strong>, then the <strong>manual's own question bank</strong> ({total} questions in
+  all). Every answer is in plain English with an <strong>example</strong> from the manual. Use “Hide answers” to test
+  yourself. Search also matches questions, e.g. “QoS”, “OEE”, “Merkle”, “NPV”.</p>"""
     s = IDT.SUBJECT
-    return (head(s["title"], "../", "Industry 4.0 and Digital Transformation lab: key concepts, results and top 10 viva "
-                 "questions for each practical.")
-            + subject_home(s["title"], s["subtitle"], s["note"], cards, top, bottom, len(items),
-                           "Search practicals… e.g. MQTT, PLC, digital twin, OEE, 06")
+    return (head(s["title"], "../", "Industry 4.0 and Digital Transformation lab: viva questions with easy answers and "
+                 "examples for each practical.")
+            + subject_home(s["title"], s["subtitle"], s["note"], cards, top, "", len(items),
+                           "Search practicals or questions… e.g. MQTT, PLC, digital twin, OEE, 06")
             + foot(IDT_FOOT, "../"))
 
 
@@ -362,8 +359,8 @@ def root_index():
   </a>"""
     labs = (lab("aa/index.html", SITE["title"], "Practical Code &amp; Viva Revision",
                 "10 experiments (11 pages) · sorting, greedy, DP · Python programs with Copy &amp; Download", "AA")
-            + lab("idt/index.html", IDT.SUBJECT["title"], "Concepts, Key Results &amp; Viva Revision",
-                  "8 practicals · IIoT, PLC, ML, digital twin, edge, blockchain, OEE, RAMI 4.0 · Top 10 viva Q&amp;A each",
+            + lab("idt/index.html", IDT.SUBJECT["title"], "Viva Questions &amp; Answers",
+                  "8 practicals · IIoT, PLC, ML, digital twin, edge, blockchain, OEE, RAMI 4.0 · Top 10 viva + manual question bank, easy answers with examples",
                   "IDT"))
     return head("Lab Practical Revision", "", "Practical exam and viva revision: Advanced Algorithms Lab and Industry 4.0 "
                 "and Digital Transformation Lab.") + f"""<body>
@@ -417,6 +414,7 @@ def main():
 
     for i, p in enumerate(IDT.PRACTICALS):
         assert len(p["viva"]) == 10, f'{p["slug"]}: expected 10 viva questions'
+        assert p["bank"], f'{p["slug"]}: question bank missing'
         write(ROOT / "idt/practicals" / f'{p["slug"]}.html', idt_practical_page(i, p))
         print(f'ok  IDT P{p["num"]}  {p["short"]}')
     write(ROOT / "idt/index.html", idt_index())

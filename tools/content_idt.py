@@ -1,26 +1,15 @@
-"""Industry 4.0 and Digital Transformation (IDT) lab: page content.
+"""Industry 4.0 and Digital Transformation (IDT) lab: viva questions only.
 
-Source: IDT laboratory manual, Practicals 01-08. All numbers are copied from
-the manual's sample runs. Edit here, then run `python3 tools/build.py`.
+Source: IDT laboratory manual, Practicals 01-08. Numbers in the examples are
+copied from the manual's sample runs. Each viva entry is (question, answer, example).
+Edit here, then run `python3 tools/build.py`.
 """
-from content import table, steps
-
-
-def flow(items):
-    """A simple left-to-right block diagram that wraps on small screens."""
-    boxes = '<span class="arrow">→</span>'.join(f'<span class="fbox">{i}</span>' for i in items)
-    return f'<div class="flow">{boxes}</div>'
-
-
-def formula(text):
-    return f'<pre class="plain formula">{text}</pre>'
-
 
 SUBJECT = dict(
     title="Industry 4.0 and Digital Transformation Lab",
     short="IDT",
-    subtitle="Concepts, Key Results &amp; Viva Revision",
-    note="8 practicals from the lab manual · Aim · Key concepts · Example · Key results · Top 10 viva questions",
+    subtitle="Viva Questions &amp; Answers",
+    note="8 practicals from the lab manual · Top 10 viva questions each · Easy answers with an example for every question",
 )
 
 PRACTICALS = [
@@ -31,94 +20,64 @@ PRACTICALS = [
         short="IIoT Sensor Network over MQTT", kind="IIoT · MQTT",
         blurb="Sensor → MQTT broker → live dashboard with alarms.",
         keywords="iiot mqtt broker publish subscribe qos retain last will lwt topic wildcard hysteresis dashboard sensor dht22",
-        aim="Simulate an IIoT temperature/humidity sensor network using the <strong>MQTT</strong> protocol and visualise the "
-            "real-time data on a Python dashboard, with threshold alarms, retained status and Last-Will handling.",
-        concepts=(
-            "<p><strong>IIoT (Industrial Internet of Things)</strong> connects machines and sensors on the shop floor so their data "
-            "reaches people and software that make decisions. A sensor alone is not IIoT; its data must reach a decision-maker.</p>"
-            + table(["IIoT layer", "Job", "In this practical"], [
-                ["Sensing", "Measure the physical value", "DHT22-type temperature + humidity sensor, 1 reading/second"],
-                ["Network", "Carry the data", "MQTT 3.1.1 over TCP, port 18830"],
-                ["Platform", "Route and buffer messages", "MQTT broker (Mosquitto / amqtt)"],
-                ["Application", "Store, show, alarm", "Python subscriber + Matplotlib dashboard"],
-            ])
-            + "<p><strong>MQTT</strong> is a lightweight <strong>publish/subscribe</strong> protocol. The sensor <em>publishes</em> to a "
-              "<strong>topic</strong>; the <strong>broker</strong> forwards it to every client that <em>subscribed</em> to that topic. "
-              "Publisher and subscriber never talk directly.</p>"
-            + table(["MQTT feature", "Meaning", "Used here"], [
-                ["Topic", "Hierarchical name with <code>/</code>", "<code>factory/line-1/zone-a/temperature</code>"],
-                ["Wildcard <code>+</code>", "Matches exactly one level", "Dashboard subscribes to <code>factory/line-1/zone-a/+</code>"],
-                ["Wildcard <code>#</code>", "Matches all remaining levels", "Not used (kept narrow on purpose)"],
-                ["QoS 0 / 1 / 2", "At most once / at least once / exactly once", "QoS 1 for every reading"],
-                ["Retain", "Broker keeps last message for new subscribers", "Status topic (online/offline)"],
-                ["Last Will (LWT)", "Broker publishes it if the client dies", "<code>state = offline</code>"],
-                ["Keep-alive", "Heartbeat interval", "15 s"],
-            ])
-            + "<p><strong>Alarm with hysteresis:</strong> raise when temperature &gt; <strong>32 °C</strong> (humidity &gt; 68 %), "
-              "clear only when it falls below <strong>31 °C</strong> (humidity &lt; 66 %). The gap stops the alarm from flickering.</p>"
-        ),
-        example=(
-            flow(["DHT22 sensor<br><small>1 Hz sampling</small>", "MQTT publisher<br><small>QoS 1 + Last Will</small>",
-                  "MQTT broker<br><small>127.0.0.1:18830</small>", "Dashboard subscriber<br><small>zone-a/+</small>",
-                  "Live dashboard<br><small>alarms + CSV</small>"])
-            + "<p><strong>One message (JSON payload):</strong></p>"
-            + formula('{"ts":"2026-12-10T04:04:31.120+00:00","seq":12,"sensor_id":"DHT22-A-01",\n'
-                      ' "metric":"temperature","value":29.33,"unit":"C"}')
-            + "<p><strong>Run:</strong> 30 samples at 0.2 s. A cooling fault (blocked filter) starts at sample 18 and adds up to 4.5 °C.</p>"
-            + table(["Seq", "Temperature (°C)", "Humidity (% RH)", "Temperature state"], [
-                ["0", "28.10", "60.37", "NORMAL"], ["10", "28.83", "60.94", "NORMAL"], ["20", "30.29", "60.16", "NORMAL"],
-                ["25", "31.97", "57.79", "NORMAL"], ["26", "32.40", "56.68", "<span class='no'>ALARM raised</span>"],
-                ["29", "33.34", "55.27", "ALARM"],
-            ])
-        ),
-        results=[
-            ("Messages received", "60 (30 temperature + 30 humidity)"),
-            ("Alarms raised", "1 — temperature 32.40 °C at sample 26"),
-            ("Temperature min / max / mean", "27.86 / 33.34 / 29.84 °C"),
-            ("Humidity min / max / mean", "55.27 / 61.83 / 59.87 % RH"),
-            ("Final state", "Temperature ALARM, humidity NORMAL"),
-            ("LWT test", "Client killed with SIGKILL → broker published <code>{\"state\": \"offline\"}</code>"),
-        ],
         viva=[
             ("What is IIoT? Name its layers.",
-             "IIoT connects industrial machines and sensors so their data reaches decision-makers. Four layers: "
-             "<strong>Sensing</strong> (DHT22 sensor), <strong>Network</strong> (MQTT over TCP), <strong>Platform</strong> "
-             "(broker) and <strong>Application</strong> (dashboard + alarms)."),
+             "IIoT means <strong>Industrial Internet of Things</strong>. Machines and sensors in a factory are connected to a "
+             "network so their data reaches the people and software that take decisions. It has four layers: "
+             "<strong>Sensing</strong> (the sensor measures), <strong>Network</strong> (the data is carried), "
+             "<strong>Platform</strong> (a broker routes the data) and <strong>Application</strong> (a dashboard shows it and raises alarms).",
+             "A DHT22 sensor measures temperature (sensing), sends it over MQTT (network) to a broker (platform), and a Python "
+             "dashboard shows it and raises an alarm above 32 °C (application)."),
             ("What is MQTT and how does publish/subscribe work?",
-             "MQTT is a lightweight messaging protocol for small devices and weak networks. The sensor <em>publishes</em> to a topic, "
-             "the <strong>broker</strong> forwards it to all <em>subscribers</em> of that topic. Example: the sensor publishes to "
-             "<code>factory/line-1/zone-a/temperature</code>; the dashboard receives it without knowing the sensor."),
-            ("Why is MQTT preferred over HTTP for shop-floor telemetry?",
-             "HTTP is request/response: each reading needs a request and the server must be addressed directly. MQTT keeps "
-             "<strong>one long-lived TCP connection</strong>, has only a <strong>2-byte fixed header</strong>, decouples sender and "
-             "receiver through the broker, and handles weak links with QoS and Last Will. So it uses less bandwidth for many small readings."),
-            ("Explain QoS 0, 1 and 2. Which one did you use and why?",
-             "QoS 0 = at most once (may be lost). QoS 1 = at least once (resent until PUBACK, may duplicate). QoS 2 = exactly once "
-             "(4-way handshake, slowest). We used <strong>QoS 1</strong>: losing a reading is worse than a duplicate, and the "
-             "<code>seq</code> number lets us detect duplicates."),
+             "MQTT (Message Queuing Telemetry Transport) is a light messaging protocol made for small devices and weak networks. "
+             "The sender <strong>publishes</strong> a message on a <strong>topic</strong>. A central server called the "
+             "<strong>broker</strong> passes it to everyone who has <strong>subscribed</strong> to that topic. The sender and "
+             "receiver never talk to each other directly.",
+             "It works like a WhatsApp group: the sensor posts to the group <code>factory/line-1/zone-a/temperature</code>, the broker "
+             "is the group server, and the dashboard is a member who receives every post."),
+            ("Why is MQTT preferred over HTTP for shop-floor data?",
+             "HTTP works by request and reply: every reading needs a new request with large headers, and the server must be "
+             "contacted directly. MQTT keeps <strong>one connection open</strong>, its fixed header is only <strong>2 bytes</strong>, "
+             "and the broker handles delivery. So it uses less bandwidth and keeps working on weak links (with QoS and Last Will).",
+             "A sensor sending one reading every second sends 86,400 readings a day. With MQTT these are tiny messages on one open "
+             "connection; with HTTP each one would be a full request."),
+            ("What are QoS 0, 1 and 2? Which did you use and why?",
+             "QoS (Quality of Service) is the delivery guarantee. <strong>QoS 0</strong> = at most once: sent once, may be lost. "
+             "<strong>QoS 1</strong> = at least once: sent again until the broker confirms (PUBACK), so a duplicate is possible. "
+             "<strong>QoS 2</strong> = exactly once: a 4-step handshake, slowest. We used <strong>QoS 1</strong>, because losing a "
+             "reading is worse than getting it twice, and the <code>seq</code> number lets us remove duplicates.",
+             "QoS 0 is like normal post, QoS 1 is a courier who keeps coming back until you sign (you may get it twice), and QoS 2 is "
+             "registered post with full tracking (exactly once, but slow)."),
             ("What is a topic? What do the wildcards + and # mean?",
-             "A topic is a hierarchical name like <code>factory/line-1/zone-a/temperature</code>. <code>+</code> matches exactly "
-             "one level, <code>#</code> matches all remaining levels. The dashboard uses <code>factory/line-1/zone-a/+</code> so it "
-             "gets temperature, humidity and status of zone A only, never another zone."),
+             "A topic is the address of a message, written like a folder path with <code>/</code>. The wildcard <code>+</code> matches "
+             "exactly <strong>one</strong> level; <code>#</code> matches <strong>all</strong> levels below it.",
+             "<code>factory/line-1/zone-a/+</code> receives zone A's temperature, humidity and status only. "
+             "<code>factory/#</code> would receive every message from the whole factory."),
             ("What does the retained flag do?",
-             "The broker stores the last retained message of a topic and sends it immediately to any new subscriber. We retain only "
-             "the <strong>status</strong> topic (online/offline). We do not retain measurements, because a new client would get an old "
-             "value as if it were current."),
+             "Normally the broker forgets a message after delivering it. With the <strong>retain</strong> flag, the broker keeps the "
+             "last message of that topic and gives it immediately to any new subscriber. We retain only the <strong>status</strong> "
+             "topic, not measurements, because an old reading would look like a current one.",
+             "A dashboard opened late immediately sees <code>{\"state\": \"online\"}</code>, even though the sensor sent it minutes ago."),
             ("What is Last Will and Testament (LWT)?",
-             "A message the client registers at CONNECT. If the client disconnects badly (keep-alive timeout, crash), the broker publishes "
-             "it. A clean DISCONNECT discards it. Here the will is <code>state = offline</code>; when we killed the client with SIGKILL "
-             "the broker published offline."),
+             "When a client connects, it gives the broker a “will” message. If the client dies suddenly (power cut, crash, or it "
+             "misses the 15 s keep-alive), the broker publishes the will on its behalf. If the client disconnects properly, the will "
+             "is thrown away.",
+             "Our sensor's will is <code>{\"state\": \"offline\"}</code>. When we killed it with SIGKILL, the broker told the dashboard "
+             "“offline”."),
             ("What is hysteresis in alarms and why is it needed?",
-             "Two levels instead of one: raise above <strong>32 °C</strong>, clear only below <strong>31 °C</strong>. With a single "
-             "limit, a value around 32 °C would switch the alarm on/off every sample (chatter). In our run several samples were above "
-             "the limit but only <strong>one</strong> alarm was raised."),
-            ("Why did 30 samples give 60 messages?",
-             "Each sample is split into two topics: temperature and humidity. Separate topics let a temperature-only consumer subscribe "
-             "without receiving humidity. Cost: double traffic; benefit: finer access control and simpler consumers."),
-            ("What was the result and why did humidity not raise an alarm?",
-             "60 messages received, <strong>one temperature alarm at 32.40 °C (sample 26)</strong>, final state temperature ALARM, "
-             "humidity NORMAL. The injected fault (blocked filter) heats the cabinet and <em>lowers</em> humidity, so humidity stayed "
-             "below its 68 % limit."),
+             "Hysteresis means using <strong>two levels</strong>: one to switch the alarm ON and a lower one to switch it OFF. With a "
+             "single limit, a value hovering near the limit makes the alarm flicker on and off (called chatter).",
+             "Alarm ON above <strong>32 °C</strong>, OFF only below <strong>31 °C</strong> — like an AC that starts cooling at 26 °C but "
+             "stops only at 24 °C. In our run several readings were above 32 °C, but only <strong>one</strong> alarm was raised."),
+            ("Why did 30 samples produce 60 messages?",
+             "Each sample has two values, temperature and humidity, and each value is published on its own topic. So 30 samples × 2 "
+             "= 60 messages. Separate topics let an application subscribe only to what it needs.",
+             "A cooling-control app can subscribe only to <code>.../temperature</code> and never receive humidity data."),
+            ("What was the result? Why did humidity not raise an alarm?",
+             "The dashboard received 60 messages and raised exactly <strong>one alarm: temperature 32.40 °C at sample 26</strong>. "
+             "Final state: temperature ALARM, humidity NORMAL. The injected fault (a blocked filter) heats the cabinet, and heating "
+             "<em>lowers</em> humidity, so humidity stayed below its 68 % limit.",
+             "Temperature rose from 28.10 °C to 33.34 °C while humidity fell from 60.37 % to 55.27 %."),
         ],
     ),
     # ------------------------------------------------------------------ 02
@@ -128,88 +87,58 @@ PRACTICALS = [
         short="PLC Ladder Logic", kind="Automation · PLC",
         blurb="Scan cycle, seal-in, TON timer, SET/RESET, interlocks.",
         keywords="plc ladder logic scan cycle seal-in holding circuit normally open closed no nc coil set reset ton timer conveyor traffic light iec 61131 openplc",
-        aim="Design and simulate <strong>ladder-logic</strong> programs for a <strong>conveyor belt</strong> and a "
-            "<strong>traffic-light</strong> controller, and verify the scan cycle, seal-in latch, timer operation and safety interlocks.",
-        concepts=(
-            "<p>A <strong>PLC (Programmable Logic Controller)</strong> is a rugged industrial computer that controls machines. "
-            "It runs the same <strong>scan cycle</strong> forever:</p>"
-            + steps(["<strong>Read inputs</strong> into the input image table.",
-                     "<strong>Solve the ladder</strong> left to right, top to bottom.",
-                     "<strong>Write outputs</strong> to motors, lamps, alarms."])
-            + "<p>Scan time here is <strong>50 ms</strong>: an input change is seen at most 50 ms later. This fixed, repeatable cycle "
-              "is what makes a PLC deterministic.</p>"
-            + table(["Symbol", "Name", "Behaviour"], [
-                ["<code>—| |—</code>", "Normally-open (NO) contact", "True when the tag is true"],
-                ["<code>—|/|—</code>", "Normally-closed (NC) contact", "True when the tag is false"],
-                ["<code>—( )—</code>", "Coil", "Output = rung condition"],
-                ["<code>—( S )—</code>", "Set coil", "Latches the tag ON"],
-                ["<code>—( R )—</code>", "Reset coil", "Unlatches the tag"],
-                ["<code>—[TON]—</code>", "On-delay timer", "Done bit after the rung stays true for the preset"],
-            ])
-            + "<p><strong>Conveyor rung (seal-in):</strong></p>"
-            + formula("Motor = (Start OR Motor) AND NOT Stop AND NOT EStop AND NOT JamLatched")
-            + "<p>A jam sensor that stays true for <strong>0.5 s</strong> (TON) latches a jam bit, stops the motor and turns on "
-              "alarm + horn. Stop or E-stop clears the jam; the motor does not restart by itself.</p>"
-            + "<p><strong>Traffic light:</strong> RED <strong>6 s</strong> → GREEN <strong>5 s</strong> → AMBER <strong>2 s</strong> "
-              "→ RED…, using three TON timers and SET/RESET coils. Stop resets all phases.</p>"
-        ),
-        example=(
-            flow(["Field inputs<br><small>start / stop / E-stop / jam</small>", "Input image<br><small>read once per scan</small>",
-                  "Ladder solver<br><small>contacts, coils, TON</small>", "Output image<br><small>motor, lamps, alarm</small>",
-                  "Plant<br><small>scan = 50 ms</small>"])
-            + "<p><strong>Conveyor run</strong> (Start at 0.5 s, jam 3.0–3.7 s, Stop at 6.0 s):</p>"
-            + table(["Time (s)", "Event", "Motor", "Jam latched", "Alarm"], [
-                ["0.00", "Idle", "0", "0", "0"], ["0.50", "Start pressed", "1", "0", "0"],
-                ["0.90", "Start released, seal-in holds", "1", "0", "0"], ["3.00", "Jam sensor true", "1", "0", "0"],
-                ["3.45", "TON reaches 0.5 s", "0", "1", "1"], ["3.70", "Jam clears, latch holds", "0", "1", "1"],
-                ["6.00", "Stop pressed, latch reset", "0", "0", "0"],
-            ])
-            + "<p><strong>Traffic-light run</strong> (Start 0.5 s, Stop 18.0 s):</p>"
-            + table(["Time (s)", "Red", "Green", "Amber", "Event"], [
-                ["0.00", "0", "0", "0", "All dark"], ["0.50", "1", "0", "0", "Start → RED"],
-                ["6.50", "0", "1", "0", "RED timer done"], ["11.50", "0", "0", "1", "GREEN timer done"],
-                ["13.50", "1", "0", "0", "AMBER timer done"], ["18.00", "0", "0", "0", "Stop pressed"],
-            ])
-        ),
-        results=[
-            ("Scan period", "50 ms (conveyor 200 scans = 10 s, traffic 400 scans = 20 s)"),
-            ("Conveyor assertions", "6 / 6 PASS — seal-in, jam stop, latched alarm, safe reset"),
-            ("Jam filter", "0.5 s TON = 10 scans; motor stopped at 3.45 s"),
-            ("Traffic phases", "6.0 s / 5.0 s / 2.0 s, within one scan (50 ms)"),
-            ("Traffic assertions", "5 / 5 PASS — at most one lamp on in every scan"),
-        ],
         viva=[
             ("What is a PLC?",
-             "A Programmable Logic Controller is a rugged industrial computer that reads sensors/switches, runs a control program and "
-             "drives motors, valves and lamps. Example: here it starts/stops a conveyor and sequences a traffic light."),
+             "A <strong>Programmable Logic Controller</strong> is a rugged industrial computer that controls machines. It reads "
+             "inputs (buttons, sensors), runs a control program and switches outputs (motors, lamps, valves). It is built to work "
+             "reliably for years in dust, heat and electrical noise.",
+             "In our practical the PLC starts and stops a conveyor motor and runs a traffic light."),
             ("What is the PLC scan cycle and why does it matter?",
-             "Read all inputs → solve the ladder top to bottom → write all outputs, repeated every scan (50 ms here). The program sees a "
-             "consistent snapshot of inputs, and the scan time decides how fast outputs react."),
-            ("What is ladder logic? Explain NO, NC contact and coil.",
-             "A graphical PLC language that looks like relay wiring. <strong>NO</strong> contact passes power when the tag is true, "
-             "<strong>NC</strong> when it is false, and a <strong>coil</strong> sets the output to the rung result. It is one of the "
-             "IEC 61131-3 PLC languages."),
+             "A PLC works in a repeating loop: <strong>(1) read all inputs → (2) solve the program top to bottom → (3) write all "
+             "outputs</strong>. One loop is one scan. The program always works on a fixed snapshot of the inputs, so its behaviour "
+             "is predictable, and the scan time decides how quickly outputs react.",
+             "Our scan time is <strong>50 ms</strong>, so a button press is noticed within 50 ms."),
+            ("What is ladder logic? Explain NO contact, NC contact and coil.",
+             "Ladder logic is a graphical PLC language that looks like relay wiring: two side rails with horizontal “rungs”. A "
+             "<strong>NO</strong> (normally open) contact passes power when its input is ON. An <strong>NC</strong> (normally "
+             "closed) contact passes power when its input is OFF. A <strong>coil</strong> is the output; it turns ON when its rung "
+             "has power. Ladder is one of the IEC 61131-3 PLC languages.",
+             "Rung: Start (NO) → Stop (NC) → Motor (coil). Pressing Start powers the motor; pressing Stop breaks the path."),
             ("What is a seal-in (holding) circuit?",
-             "The motor's own contact is wired in <strong>parallel with Start</strong>. Once the motor is ON, it keeps the rung true "
-             "after Start is released. Stop, E-stop or a jam in series break it. Example: Start released at 0.90 s, motor stays ON."),
-            ("Why are Stop and E-stop wired normally-closed?",
-             "Fail-safe: a healthy circuit keeps the contact closed. A broken wire, loose terminal or power loss opens it and "
-             "<strong>stops the machine</strong>. A normally-open Stop would fail dangerously (broken wire = cannot stop)."),
+             "The motor's own contact is placed <strong>in parallel with the Start button</strong>. Once the motor turns ON, its "
+             "contact keeps the rung powered even after Start is released. Stop, E-stop or a jam break the path and stop it.",
+             "Without seal-in the motor runs only while you hold Start (like a doorbell); with seal-in one press keeps it running "
+             "(like a light switch). In our run Start was released at 0.90 s and the motor kept running."),
+            ("Why are Stop and Emergency Stop wired normally-closed?",
+             "For safety, called <strong>fail-safe</strong> wiring. An NC stop circuit carries current all the time. If a wire "
+             "breaks or power is lost, the current stops and so does the machine. With an NO Stop, a broken wire would mean pressing "
+             "Stop does nothing — dangerous.",
+             "If the E-stop cable is cut by accident, the conveyor stops immediately instead of running out of control."),
             ("How does a TON timer work? Why use it for the jam sensor?",
-             "TON counts time while its rung is true; when it reaches the preset the done bit turns ON. If the rung goes false, it "
-             "resets. The 0.5 s preset ignores a carton passing the sensor briefly but stops the belt on a real jam (at 50 ms scan = 10 scans)."),
-            ("What is the difference between a coil and SET/RESET coils?",
-             "A normal coil follows the rung every scan. SET latches the bit ON and it stays ON until a RESET coil clears it. Example: "
-             "the jam bit is SET by the timer and RESET only by Stop/E-stop."),
-            ("How is the traffic-light sequence built, and how do you ensure only one lamp is ON?",
-             "Each phase is a bit with its own TON (RED 6 s, GREEN 5 s, AMBER 2 s). The timer-done contact SETs the next phase and "
-             "RESETs the current one in the same scan. The test checks every scan that the sum of lamp bits is never more than one."),
+             "TON (Timer On-Delay) starts counting when its rung turns ON. If the rung stays ON for the preset time, the timer's "
+             "<strong>done bit</strong> turns ON. If the rung turns OFF earlier, the timer resets to zero. So it ignores short glitches.",
+             "The jam sensor must stay ON for <strong>0.5 s</strong> (10 scans of 50 ms). A box passing by quickly is ignored, but "
+             "a real jam starting at 3.0 s stopped the motor at 3.45 s."),
+            ("What is the difference between a normal coil and SET/RESET coils?",
+             "A normal coil follows its rung every scan: rung ON → output ON, rung OFF → output OFF. A <strong>SET</strong> coil "
+             "turns a bit ON and keeps it ON (a latch) even after the rung goes OFF; only a <strong>RESET</strong> coil turns it OFF.",
+             "The jam bit is SET by the timer and stays ON (alarm and horn keep going) even after the jam clears at 3.70 s, until "
+             "the operator presses Stop at 6.00 s, which RESETs it."),
+            ("How does the traffic light work, and how do you make sure only one lamp is ON?",
+             "Each colour is a separate bit with its own timer: <strong>RED 6 s → GREEN 5 s → AMBER 2 s → RED</strong>. When a "
+             "timer finishes, the same contact SETs the next colour and RESETs the current one in the same scan, so two lamps are "
+             "never ON together. We checked every scan that at most one lamp was ON.",
+             "RED from 0.5 s, GREEN at 6.5 s, AMBER at 11.5 s, RED again at 13.5 s; Stop at 18 s turns all lamps off."),
             ("Why does rung order matter?",
-             "Rungs are solved top to bottom. If the motor rung came before the jam latch, one scan could show motor ON and alarm ON "
-             "together. Solving safety/jam rungs first removes that overlap — a real PLC design rule."),
-            ("Why was the ladder simulated in Python? How does it map to a real PLC?",
-             "Python gives a deterministic 50 ms scan and a full CSV trace without PLC hardware. The rung notation (AND, OR, NOT, TON) "
-             "maps one-to-one to the OpenPLC ladder editor and IEC 61131-3 Structured Text, so it can be ported to OpenPLC or a Siemens S7-1200."),
+             "The PLC solves rungs from top to bottom, and a later rung sees what earlier rungs did in the same scan. So safety rungs "
+             "must come first. If the motor rung came before the jam rung, for one scan the motor could be ON while the alarm is ON.",
+             "We solve jam timer → jam latch → motor. So at 3.45 s the jam is latched and the motor goes OFF in the same scan."),
+            ("Why did you simulate the PLC in Python? How does it map to a real PLC?",
+             "We had no physical PLC, so we wrote a small PLC engine in Python with a fixed 50 ms scan, contacts, coils and timers, "
+             "and recorded every scan to a CSV file. Every rung maps one-to-one to a real PLC (OpenPLC ladder editor or IEC 61131-3 "
+             "Structured Text), so the same logic can be loaded onto hardware.",
+             "Our rung <code>(Start OR Motor) AND NOT Stop AND NOT EStop AND NOT JamLatched → Motor</code> can be drawn the same "
+             "way in OpenPLC or on a Siemens S7-1200."),
         ],
     ),
     # ------------------------------------------------------------------ 03
@@ -219,78 +148,64 @@ PRACTICALS = [
         short="Predictive Maintenance (NASA C-MAPSS)", kind="AI/ML · RUL",
         blurb="Predict remaining useful life of turbofan engines.",
         keywords="predictive maintenance nasa cmapss c-mapss fd001 rul remaining useful life machine learning random forest gradient boosting linear regression rmse mae r2 nasa score leakage feature engineering",
-        aim="Build and evaluate a machine-learning <strong>predictive-maintenance</strong> model on the NASA <strong>C-MAPSS FD001</strong> "
-            "turbofan dataset that predicts <strong>Remaining Useful Life (RUL)</strong> from sensor history, and compare a linear "
-            "baseline with tree-based ensembles.",
-        concepts=(
-            "<p><strong>Predictive maintenance</strong> repairs a machine <em>just before</em> it is predicted to fail, using sensor "
-            "data — instead of waiting for breakdown (reactive) or servicing on a fixed calendar (preventive).</p>"
-            "<p><strong>RUL</strong> = number of cycles left before failure. It is a <strong>regression</strong> problem "
-            "(continuous number).</p>"
-            + table(["C-MAPSS FD001", "Value"], [
-                ["Training engines / rows", "100 / 20,631"], ["Test engines / rows", "100 / 13,096"],
-                ["Columns", "unit, cycle, 3 settings, 21 sensors"],
-                ["Condition / fault", "1 operating condition, 1 fault mode (HPC degradation)"],
-                ["Target", "RUL = last cycle − current cycle, <strong>capped at 125</strong>"],
-            ])
-            + "<p><strong>Feature engineering</strong> (per engine, sorted by cycle): raw value, <code>mean5</code> (mean of last 5 "
-              "cycles, removes noise), <code>std5</code> (instability), <code>slope</code> = x(t) − x(t−1) (rate of change).</p>"
-            + "<p><strong>Split by engine:</strong> 80 engines for fitting, 20 for validation; the test set is used only once.</p>"
-            + "<p><strong>Metrics:</strong> RMSE (penalises big errors), MAE (average error in cycles), R² (variance explained), and the "
-              "asymmetric <strong>NASA score</strong> (late predictions punished more):</p>"
-            + formula("score = Σ(d<0) (e^(−d/13) − 1) + Σ(d≥0) (e^(d/10) − 1),   d = predicted − true")
-        ),
-        example=(
-            flow(["C-MAPSS FD001<br><small>100 engines</small>", "Clean + features<br><small>drop constants, window 5</small>",
-                  "Split by engine<br><small>80 fit / 20 val</small>", "Train<br><small>Linear | RF | GB</small>",
-                  "Select + test<br><small>1 row per engine</small>"])
-            + table(["Model", "Validation RMSE", "Test RMSE", "Test MAE", "Test R²", "NASA score"], [
-                ["Linear Regression", "20.609", "21.927", "17.573", "0.722", "1,473.15"],
-                ["<strong>Random Forest</strong> (selected)", "<strong>17.508</strong>", "19.159", "13.697", "0.787", "1,697.97"],
-                ["Gradient Boosting", "17.643", "19.109", "13.814", "0.789", "1,161.31"],
-            ])
-            + "<p><strong>Example predictions:</strong> engine 4 true 82 → predicted 84.6 (+2.6); engine 3 true 69 → predicted 44.1 "
-              "(−24.9, early); engine 2 true 98 → predicted 123.0 (+25.0, late).</p>"
-        ),
-        results=[
-            ("Selected model", "Random Forest, 250 trees (best validation RMSE 17.508)"),
-            ("Test RMSE / MAE / R²", "19.16 cycles / 13.70 cycles / 0.787"),
-            ("Features used", "68"),
-            ("Top feature", "<code>s4_mean5</code> (importance 0.534), then s11_mean5 (0.164), s9_mean5 (0.089)"),
-            ("Mean prediction error", "+2.9 cycles"),
-            ("Use", "Good for maintenance triage, not for sole shutdown decisions"),
-        ],
         viva=[
             ("What is predictive maintenance? How is it different from preventive maintenance?",
-             "Predictive maintenance uses sensor data to predict failure and services the machine just in time. Preventive maintenance "
-             "services on a fixed schedule even if healthy; reactive repairs after breakdown. Predictive saves both downtime and unnecessary work."),
+             "<strong>Reactive</strong> maintenance repairs after a breakdown. <strong>Preventive</strong> maintenance services on a "
+             "fixed schedule, even if the machine is fine. <strong>Predictive</strong> maintenance uses sensor data and machine "
+             "learning to predict when the machine will fail and services it just before that. It avoids both sudden breakdowns and "
+             "unnecessary work.",
+             "Like changing a car's oil when a sensor says it has degraded, instead of every 5,000 km or after the engine seizes. "
+             "Here we predict how many cycles a jet engine has left."),
             ("What is RUL and why is it a regression problem?",
-             "Remaining Useful Life = cycles left before failure. It is a continuous, ordered number (e.g. 82 cycles), so we use "
-             "regression. Classification would only say “healthy/faulty” and lose the distance to failure that planners need."),
-            ("What is the C-MAPSS FD001 dataset?",
-             "NASA's simulated turbofan engines run from healthy to failure. FD001: 100 training and 100 test engines, 21 sensors + "
-             "3 settings, one operating condition and one fault (HPC degradation). Test engines stop before failure; RUL_FD001.txt gives the true RUL."),
-            ("Why cap RUL at 125 cycles?",
-             "Above ~125 cycles the engine is healthy and sensors show only noise — 180 vs 140 cycles look the same. Capping stops the "
-             "model chasing that noise and focuses learning on the degradation region where maintenance decisions are made."),
+             "RUL = <strong>Remaining Useful Life</strong>, the number of cycles a machine can still run before it fails. It is a "
+             "number, so we use <strong>regression</strong>, which predicts numbers. Classification would only say “healthy” or "
+             "“faulty” and lose how much time is left, which is what the planner needs.",
+             "Engine 4: true RUL 82 cycles, our model predicted 84.6, so the planner knows to schedule maintenance in about 80 cycles."),
+            ("What is the NASA C-MAPSS FD001 dataset?",
+             "A NASA dataset of simulated aircraft turbofan engines, each run from new until failure. FD001 has <strong>100 "
+             "training engines</strong> (20,631 rows) and <strong>100 test engines</strong> (13,096 rows). Each row is one cycle with "
+             "3 settings and 21 sensor readings. It has one operating condition and one fault: high-pressure compressor (HPC) wear. "
+             "Test engines stop before failure, and a separate file gives their true RUL.",
+             "Test engine 3 stops with 69 cycles of life left; the model must predict that 69 from its sensor history."),
+            ("Why did you cap RUL at 125 cycles?",
+             "A new engine looks the same whether it has 180 or 140 cycles left; the sensors show only noise. So any RUL above 125 "
+             "is treated as 125. This makes the model focus on the stage where the engine actually starts wearing out, which is where "
+             "maintenance decisions are made.",
+             "An engine with a true RUL of 200 is labelled 125; one with 60 stays 60."),
             ("What features did you create and why?",
-             "For each sensor: raw value, 5-cycle rolling mean (removes noise), 5-cycle std (instability) and slope (rate of change). "
-             "Degradation is in the trend, not one noisy sample — the top five features were all rolling means."),
+             "A single sensor reading is noisy, but wear shows up as a trend. For each sensor we added: the <strong>mean of the last 5 "
+             "cycles</strong> (smooths noise), the <strong>standard deviation of the last 5</strong> (how unstable it is) and the "
+             "<strong>slope</strong> = this reading − previous reading (how fast it is changing). These are computed separately for "
+             "each engine.",
+             "<code>s4_mean5</code> (5-cycle average of sensor 4, the LPT outlet temperature) was the most important feature "
+             "(importance 0.534). The top five features were all 5-cycle averages."),
             ("Why split the data by engine and not by row?",
-             "Rows of the same engine are highly correlated. A random row split puts the same engine in train and test, so the model "
-             "memorises it and shows a falsely low error (<strong>data leakage</strong>). Splitting by unit keeps each engine in one set."),
-            ("Which models did you compare and which was selected?",
-             "Linear Regression, Random Forest and Gradient Boosting. <strong>Random Forest</strong> had the lowest validation RMSE "
-             "(17.508) so it was chosen <em>before</em> looking at test data. Test result: RMSE 19.16, MAE 13.70, R² 0.787."),
+             "Rows from the same engine are very similar. If rows are split randomly, the same engine appears in both training and "
+             "testing, so the model “remembers” it and the score looks better than it really is. This is called <strong>data "
+             "leakage</strong>. So whole engines go to one side: 80 for training, 20 for validation.",
+             "It is like a student who has already seen the exact exam questions: high marks, but no real learning."),
+            ("Which models did you compare, and which one was selected?",
+             "Linear Regression (simple baseline), Random Forest and Gradient Boosting. <strong>Random Forest</strong> had the lowest "
+             "validation RMSE (17.508), so it was chosen <em>before</em> looking at the test data. On the test set it scored "
+             "RMSE 19.16, MAE 13.70 and R² 0.787.",
+             "Linear Regression was clearly worse (test RMSE 21.93); Random Forest and Gradient Boosting were very close (19.16 vs 19.11)."),
             ("Explain RMSE, MAE and R².",
-             "RMSE = square root of mean squared error; punishes big errors. MAE = average absolute error in cycles (13.70 means ~14 cycles "
-             "off on average), easy for planners. R² = share of RUL variation explained (0.787 ≈ 79 %)."),
+             "<strong>MAE</strong> = the average size of the error. <strong>RMSE</strong> = the square root of the average squared "
+             "error; it punishes big mistakes more. <strong>R²</strong> = how much of the variation the model explains "
+             "(1 = perfect, 0 = useless).",
+             "MAE 13.70 means predictions are about 14 cycles off on average. R² 0.787 means the model explains about 79 % of the "
+             "variation in RUL."),
             ("Why is the NASA score asymmetric?",
-             "Predicting a longer life than reality (late) can cause an unplanned failure, while predicting too early only costs an extra "
-             "inspection. So positive errors get a larger exponential penalty (divide by 10 vs 13). Gradient Boosting scored best (1,161) on it."),
-            ("Which feature was most important and what are the model's limits?",
-             "<code>s4_mean5</code> (LPT outlet temperature, 0.534), linked to compressor degradation. Limits: one operating condition and "
-             "fault mode only, no uncertainty estimate, does not use the full sequence shape (an LSTM could), needs retraining for other engines."),
+             "Predicting <strong>too late</strong> (saying the engine has more life than it really has) is dangerous, because it may "
+             "fail in service. Predicting <strong>too early</strong> only wastes an inspection. So the NASA score punishes late "
+             "predictions more (the error is divided by 10 instead of 13 inside the exponential). A lower score is better.",
+             "Engine 2: true 98, predicted 123, so 25 cycles too late (risky). Engine 3: true 69, predicted 44, too early (safe but "
+             "costly). Gradient Boosting had the best NASA score (1,161) against Random Forest's 1,698."),
+            ("What are the limitations of your model?",
+             "It is trained on only one operating condition and one fault type, it gives no confidence range, it looks at short "
+             "5-cycle windows instead of the whole history, and it must be retrained for other engines. So it is good for deciding "
+             "<em>which engine to inspect first</em>, not for shutting down an engine on its own.",
+             "Next steps would be an LSTM (deep learning on the full sequence) or prediction intervals such as “RUL 80 ± 15 cycles”."),
         ],
     ),
     # ------------------------------------------------------------------ 04
@@ -299,79 +214,58 @@ PRACTICALS = [
         title="Digital Twin Dashboard for a CNC Spindle",
         short="Digital Twin of a CNC Spindle", kind="Digital twin",
         blurb="Physics model + sensors → wear, health, RUL, advice.",
-        keywords="digital twin digital shadow simulation cnc spindle thermal model residual wear observer health rul dashboard kalman",
-        aim="Develop a <strong>digital-twin dashboard</strong> for a CNC spindle that maps real-time temperature, vibration and load "
-            "data onto a physics-based model, estimates <strong>bearing wear</strong> and <strong>RUL</strong>, and shows health, "
-            "residual and maintenance advice.",
-        concepts=(
-            table(["Level", "Data direction", "Example"], [
-                ["Simulation", "none", "Offline FEA of a spindle"],
-                ["Digital shadow", "asset → model", "Dashboard that only mirrors live temperature"],
-                ["<strong>Digital twin</strong>", "asset ↔ model", "Model estimates hidden state and feeds advice back"],
-            ])
-            + "<p><strong>Lumped thermal model</strong> — spindle treated as one heat mass:</p>"
-            + formula("C·dT/dt = Q_load + Q_friction − k(T − T_amb)\n"
-                      "T(t+1) = T(t) + [6·load + 18·wear − 0.22·(T(t) − 25)] / 55      (C = 55, k = 0.22)")
-            + "<p><strong>Wear observer</strong> — wear is not measured, but vibration is:</p>"
-            + formula("v = 1.15 + 3.1·wear + 0.16·load\n"
-                      "wear_meas = clip((v − 1.15 − 0.16·load) / 3.1, 0, 1)\n"
-                      "wear ← 0.85·wear + 0.15·wear_meas        (exponential filter)")
-            + "<p><strong>Each cycle:</strong> predict temperature → read sensor → residual <code>r = T_sensor − T_twin</code> → "
-              "correct by 35 % of residual → update wear → <code>Health = 100(1 − wear)</code>, RUL = remaining wear ÷ wear rate. "
-              "Advice “CHECK” if residual &gt; 1.2 °C.</p>"
-        ),
-        example=(
-            flow(["Physical spindle<br><small>thermal + wear</small>", "Sensors<br><small>temp, vibration, load</small>",
-                  "Digital twin<br><small>predict → correct</small>", "Twin state<br><small>health, RUL, residual</small>",
-                  "Dashboard<br><small>advice + alarms</small>"])
-            + "<p><strong>Run:</strong> 120 cycles, sinusoidal load 0.85 ± 0.18, seed 2026.</p>"
-            + table(["Cycle", "Sensor T (°C)", "Twin T (°C)", "Residual", "Vibration (mm/s)", "Wear", "Health (%)", "RUL"], [
-                ["1", "26.00", "26.06", "−0.09", "1.475", "0.009", "99.1", "156"],
-                ["40", "31.17", "31.19", "−0.03", "2.066", "0.225", "77.5", "120"],
-                ["80", "38.38", "38.38", "0.00", "2.803", "0.464", "53.6", "81"],
-                ["100", "42.85", "42.81", "+0.06", "3.317", "0.589", "41.1", "49"],
-                ["120", "47.60", "47.65", "−0.07", "3.829", "0.753", "24.7", "20"],
-            ])
-        ),
-        results=[
-            ("Final health / RUL", "24.7 % / 20 cycles"),
-            ("Final advice", "STOP — schedule bearing replacement within the next shift"),
-            ("Twin vs plant temperature MAE", "0.04 °C"),
-            ("Residual (max / mean abs)", "0.22 °C / 0.07 °C — well below 1.2 °C check band"),
-            ("Vibration alarm", "Crossed ISO 3.0 mm/s near cycle 95"),
-            ("Correction gain / wear filter", "0.35 / 0.85·old + 0.15·new"),
-        ],
+        keywords="digital twin digital shadow simulation cnc spindle thermal model residual wear observer health rul dashboard kalman filter",
         viva=[
             ("What is a digital twin?",
-             "A virtual model of a real asset that is <strong>continuously updated with its live data</strong> and sends insight back "
-             "(advice, set-points). Example: our spindle twin predicts temperature, estimates hidden bearing wear and advises STOP."),
-            ("Difference between simulation, digital shadow and digital twin?",
-             "Simulation: no live data. Digital shadow: data flows asset → model only (a mirror). Digital twin: two-way, asset ↔ model; "
-             "the twin's estimate influences a decision. The difference is the direction of data, not model complexity."),
+             "A digital twin is a <strong>virtual copy of a real machine</strong> that is kept updated with live sensor data and "
+             "gives useful information back, such as health, remaining life or advice. It can even show things that cannot be "
+             "measured directly.",
+             "Our CNC spindle twin reads temperature, vibration and load, estimates the hidden bearing wear, and finally advised "
+             "“STOP — replace the bearing within the next shift”."),
+            ("What is the difference between a simulation, a digital shadow and a digital twin?",
+             "A <strong>simulation</strong> is a model with no live data. A <strong>digital shadow</strong> receives live data from "
+             "the machine but sends nothing back (a one-way mirror). A <strong>digital twin</strong> is two-way: it also sends "
+             "advice, decisions or set-points back to the machine.",
+             "Simulation = an offline stress analysis of the spindle. Shadow = a screen that shows live temperature. Twin = our "
+             "model that estimates wear and tells the operator to stop."),
             ("Explain the lumped thermal model.",
-             "The whole spindle is one heat mass C. Heat in = load heat (6·load) + friction heat (18·wear); heat out = k(T − ambient). "
-             "Each cycle: <code>T += (6·load + 18·wear − 0.22(T − 25)) / 55</code>. More wear → more friction → hotter spindle."),
+             "We treat the whole spindle as <strong>one block of metal with one temperature</strong>. Heat comes in from the cutting "
+             "load and from bearing friction; heat goes out to the surrounding air. Each cycle: new temperature = old temperature + "
+             "(heat in − heat out) ÷ 55. More wear means more friction, so the spindle gets hotter.",
+             "<code>T(next) = T + (6·load + 18·wear − 0.22·(T − 25)) / 55</code>, where 25 °C is the room temperature."),
             ("Why does the twin predict before reading the sensor?",
-             "Only then is the residual meaningful. If the twin copied the sensor first, the residual would always be 0 and the model "
-             "would be decorative. Predict-then-correct is the basis of observers and Kalman filters."),
-            ("What is the residual and what does a large positive residual mean?",
-             "<code>r = T_sensor − T_twin</code>. Near 0 = model and machine agree. Persistently positive = machine hotter than expected: "
-             "coolant loss, extra friction or sensor bias. Advice CHECK if r &gt; 1.2 °C. In our run max |r| was only 0.22 °C."),
+             "The twin first predicts the temperature with its own model, then compares the prediction with the sensor. The "
+             "difference shows whether something is wrong. If it simply copied the sensor first, the difference would always be "
+             "zero and the model would be useless. This “predict, then correct” idea is the basis of the Kalman filter.",
+             "At cycle 100 the difference between sensor and prediction was only +0.06 °C, so the machine and the model agreed."),
+            ("What is the residual and what does a large residual mean?",
+             "Residual = sensor temperature − twin's predicted temperature. Near zero means the machine behaves as the model "
+             "expects. A large positive residual means the machine is <strong>hotter than expected</strong>: a coolant problem, "
+             "extra friction or a faulty sensor. The dashboard shows “CHECK” if the residual goes above 1.2 °C.",
+             "In our run the largest residual was only 0.22 °C (average 0.07 °C), so no CHECK was raised."),
             ("Why is the correction gain 0.35 and not 1.0?",
-             "Gain 1.0 would copy the sensor including its noise. 0.35 corrects slowly: the twin follows the real thermal ramp but "
-             "smooths out noise. It is a trade-off between responsiveness and noise rejection."),
+             "After comparing, the twin moves only <strong>35 %</strong> of the way towards the sensor value. A gain of 1.0 would copy "
+             "the sensor completely, including its noise. 0.35 lets the twin follow the real heating trend but ignore random jumps.",
+             "If the twin predicts 40.0 °C and the sensor says 41.0 °C, the twin updates to 40.35 °C, not 41.0 °C."),
             ("How is bearing wear estimated without a wear sensor?",
-             "Vibration depends on wear and load: <code>v = 1.15 + 3.1·wear + 0.16·load</code>. Inverting it gives a noisy wear value, "
-             "which is filtered (0.85 old + 0.15 new) so a single vibration spike does not jump the estimate."),
-            ("How are health and RUL calculated? What was the result?",
-             "Health = 100 × (1 − wear); RUL = remaining wear ÷ current wear rate. At cycle 120: wear 0.753 → health 24.7 %, "
-             "RUL 20 cycles, advice STOP (below 55 % health)."),
-            ("How did you validate the twin?",
-             "Twin temperature MAE vs plant 0.04 °C, residual bounded (max 0.22 °C), wear rising steadily, health falling 99 % → 24.7 %, "
-             "vibration alarm at ISO 3.0 mm/s near cycle 95, and advice matching the health band — all PASS."),
-            ("What would a production digital twin add?",
-             "Parameter identification from historical data, a Kalman filter with uncertainty, RUL confidence bands, model-drift "
-             "monitoring and a real feedback channel (e.g. change coolant flow or create a CMMS work order)."),
+             "Wear cannot be measured directly, but vibration increases with wear: <code>v = 1.15 + 3.1·wear + 0.16·load</code>. We "
+             "rearrange this formula to calculate wear from the measured vibration.",
+             "Vibration 3.0 mm/s at load 0.85: wear = (3.0 − 1.15 − 0.136) / 3.1 = 0.55, so the bearing is about 55 % worn."),
+            ("Why do you filter the wear estimate?",
+             "Vibration sometimes spikes for a moment (for example, a tool impact). To avoid jumping on a single spike, the new wear "
+             "estimate = <strong>85 % of the old estimate + 15 % of the new measurement</strong> (an exponential filter). The "
+             "estimate moves smoothly but still follows the real trend.",
+             "Old wear 0.50 and a spike gives a measured wear of 0.90: new estimate = 0.85 × 0.50 + 0.15 × 0.90 = 0.56, not 0.90."),
+            ("How are health and RUL calculated? What was the final result?",
+             "Health = 100 × (1 − wear). RUL = remaining wear ÷ how fast the wear is growing. The advice depends on health; below "
+             "55 % the advice is STOP.",
+             "At cycle 120: wear 0.753 → health = 100 × 0.247 = <strong>24.7 %</strong>, RUL = <strong>20 cycles</strong>, advice "
+             "<strong>STOP</strong>. Vibration crossed the ISO 3.0 mm/s alarm near cycle 95."),
+            ("What would a real (production) digital twin add?",
+             "Model parameters tuned from real machine history, a Kalman filter with uncertainty, a confidence range on RUL, alerts "
+             "when the model drifts away from the machine, and a real feedback channel that acts on the machine.",
+             "Automatically reduce the feed rate or increase coolant flow, or create a maintenance work order in the CMMS when "
+             "health falls below 55 %."),
         ],
     ),
     # ------------------------------------------------------------------ 05
@@ -381,73 +275,53 @@ PRACTICALS = [
         short="Edge-Computing Digital Twin", kind="Edge · Twin · ML",
         blurb="Local RUL inference per station, compact summaries to cloud.",
         keywords="edge computing cloud latency bandwidth digital twin production line press weld paint random forest rul oee buffer smoothing bottleneck",
-        aim="Design a <strong>digital twin</strong> with an ML predictive-analytics pipeline for a simulated three-station production "
-            "line, using <strong>edge computing</strong> to run inference locally and reduce data sent to the cloud.",
-        concepts=(
-            "<p><strong>Edge computing</strong> = processing data <em>near the machine</em> instead of in a distant cloud.</p>"
-            + table(["Criterion", "Cloud inference", "Edge inference"], [
-                ["Latency", "network + queue + server", "local CPU only"],
-                ["Bandwidth", "raw sample every cycle", "small decision every cycle"],
-                ["Availability", "depends on WAN/internet", "survives WAN loss"],
-                ["Model update", "immediate, central", "staged rollout needed"],
-                ["Compute", "elastic", "constrained device"],
-            ])
-            + "<p><strong>Rule:</strong> edge for the fast local decision; cloud for fleet-wide training, aggregation and storage.</p>"
-            + "<p><strong>Line:</strong> 3 stations — <strong>Press, Weld, Paint</strong> — each with vibration, temperature, current, "
-              "cycle time and defect rate. Each edge node keeps the <strong>last 8 cycles</strong>, builds mean/std/slope features, and "
-              "one shared <strong>Random Forest</strong> (with a station code feature) predicts RUL capped at 80. The prediction is "
-              "smoothed: <code>RUL = 0.7·old + 0.3·new</code>.</p>"
-            + table(["Status", "Rule"], [["OK", "RUL &gt; 40 cycles"], ["WATCH", "20–40 cycles"], ["ALARM", "RUL &lt; 20 cycles"]])
-            + formula("Line RUL = minimum RUL of all stations (bottleneck)\nOEE = Availability × Performance × Quality")
-        ),
-        example=(
-            flow(["Rolling buffer<br><small>8 cycles</small>", "Feature builder<br><small>mean / std / slope</small>",
-                  "Random Forest<br><small>RUL model</small>", "Twin state<br><small>health, RUL, status</small>",
-                  "Cloud<br><small>~40 B summary → line RUL, OEE, alerts</small>"])
-            + table(["Station", "RUL", "Health", "Vibration", "Status"], [
-                ["Press", "28.5", "35.7 %", "4.20 mm/s", "WATCH"], ["Weld", "24.1", "30.1 %", "3.99 mm/s", "WATCH"],
-                ["Paint", "25.7", "32.2 %", "3.75 mm/s", "WATCH"], ["<strong>Line</strong>", "<strong>24.1</strong>", "32.7 %", "—", "<strong>WATCH</strong>"],
-            ])
-            + "<p>Line RUL 24.1 = Weld's RUL (the minimum). OEE = 1.000 × 0.677 × 0.892 = <strong>0.604</strong>.</p>"
-        ),
-        results=[
-            ("Model validation", "RMSE 12.98 cycles, MAE 8.14 cycles (96 train / 24 validation units)"),
-            ("Latency", "Edge 39.79 ms vs cloud 142 ms round trip → about 3.6× faster"),
-            ("Data sent", "18,935 B (summaries) vs 86,400 B (raw) → 78.1 % reduction"),
-            ("Final line state (cycle 160)", "Line RUL 24.1 cycles, all stations WATCH"),
-            ("OEE", "Availability 1.000 × Performance 0.677 × Quality 0.892 = 0.604"),
-        ],
         viva=[
             ("What is edge computing?",
-             "Processing data close to where it is produced (next to the machine) instead of sending everything to the cloud. Example: "
-             "each station's edge node predicts its own RUL and sends only a ~40-byte summary."),
-            ("Why run inference at the edge instead of the cloud?",
-             "Decisions have deadlines. Edge avoids network + queue delay (39.79 ms vs 142 ms here, ~3.6× faster), keeps working if the "
-             "internet fails, and sends less data upstream (78.1 % less)."),
-            ("What are the trade-offs (disadvantages) of edge deployment?",
-             "Limited compute, harder model updates (must stage a new model to every node), more devices to secure and fragmented "
-             "monitoring. The cloud is still better for training on fleet data and long-term storage."),
-            ("How is the work split between edge and cloud?",
-             "Edge: buffer, features, RUL inference, twin state (fast local decision). Cloud: aggregate line RUL and OEE, alerts, dashboard, "
-             "training and storage."),
-            ("Why use an 8-cycle rolling buffer instead of the whole history?",
-             "The model needs a fixed-size feature vector and the edge has limited memory. 8 cycles capture the recent trend and keep "
-             "inference O(1) per cycle. Longer windows smooth more but react slower."),
-            ("Why one Random Forest for all three stations?",
-             "A station code is added as a feature, so one shared model learns each station's behaviour. Easier to train and deploy than "
-             "three models. Validation RMSE 12.98, MAE 8.14 cycles."),
-            ("Why smooth the RUL prediction?",
-             "The raw prediction jumps by several cycles between samples. Smoothing <code>0.7·old + 0.3·new</code> stops a station flipping "
-             "between OK and WATCH because of noise."),
-            ("How is line RUL computed and why the minimum?",
-             "Line RUL = minimum RUL across stations, because a serial line cannot produce more than its bottleneck. Here Weld had 24.1, so "
-             "the whole line was 24.1 cycles, status WATCH."),
+             "Edge computing means processing data <strong>near the machine</strong>, on a small local computer, instead of sending "
+             "everything to a distant cloud server. Only the result is sent to the cloud.",
+             "Each station (Press, Weld, Paint) has its own edge node that predicts its RUL locally and sends only a ~40-byte summary "
+             "such as station, cycle, RUL and status."),
+            ("Why run the prediction at the edge instead of the cloud?",
+             "It is <strong>faster</strong> (no internet delay), it <strong>keeps working if the internet fails</strong>, and it "
+             "<strong>sends less data</strong> because only summaries go up.",
+             "An edge decision took 39.79 ms against a 142 ms cloud round trip (about 3.6× faster), and the data sent fell by 78.1 %."),
+            ("What are the disadvantages of edge computing?",
+             "Edge devices have limited power and memory, updating the ML model on many devices is harder, more devices need to be "
+             "secured, and monitoring is spread out. Training on data from all factories is still easier in the cloud.",
+             "If we improve the RUL model, it must be tested and copied to all three station nodes, instead of updating one cloud server."),
+            ("What does the edge do and what does the cloud do?",
+             "<strong>Edge:</strong> collect sensor data, keep recent history, compute features, predict RUL and update the twin "
+             "status (fast local decisions). <strong>Cloud:</strong> combine all stations, calculate line RUL and OEE, send alerts, "
+             "show the dashboard, store history and retrain models.",
+             "The Weld node decides “RUL 24.1, WATCH”; the cloud combines the three stations and shows “Line RUL 24.1, OEE 0.604”."),
+            ("Why keep only the last 8 cycles in the buffer?",
+             "8 cycles are enough to see the recent trend (mean, standard deviation, slope), the memory stays small and fixed, and "
+             "prediction stays fast. A longer window would be smoother but would react more slowly.",
+             "At cycle 100 the buffer holds cycles 93–100; when cycle 101 arrives, cycle 93 is dropped."),
+            ("Why one Random Forest model for all three stations?",
+             "Instead of three separate models, one Random Forest is trained on all stations with an extra input, the "
+             "<strong>station code</strong> (a number for each station, e.g. Press = 0, Weld = 1, Paint = 2). The model learns each "
+             "station's differences, and only one model has to be maintained.",
+             "Validation RMSE 12.98 cycles and MAE 8.14 cycles, which is accurate enough to separate OK, WATCH and ALARM."),
+            ("Why do you smooth the RUL prediction?",
+             "Raw predictions jump by several cycles from one sample to the next because of noise. We smooth them: "
+             "<strong>new RUL = 70 % old + 30 % new</strong>. This stops the status from flickering between OK and WATCH.",
+             "Old RUL 42, new raw prediction 36: smoothed = 0.7 × 42 + 0.3 × 36 = 40.2, so the status stays OK instead of suddenly "
+             "dropping to WATCH."),
+            ("What are the status bands, and how is line RUL calculated?",
+             "<strong>OK</strong> if RUL &gt; 40, <strong>WATCH</strong> if 20–40, <strong>ALARM</strong> if below 20. Line RUL = the "
+             "<strong>smallest</strong> RUL of all stations, because in a serial line, if one station stops, the whole line stops "
+             "(the bottleneck).",
+             "Press 28.5, Weld 24.1, Paint 25.7 → Line RUL = 24.1 → WATCH."),
             ("What is OEE? What value did you get?",
-             "Overall Equipment Effectiveness = Availability × Performance × Quality. Here 1.000 × 0.677 × 0.892 = <strong>0.604</strong>. "
-             "OEE shows how well the line produces <em>now</em>; RUL shows how long it can keep producing."),
-            ("How was the 78.1 % data reduction calculated?",
-             "Raw: 180 B × 160 cycles × 3 stations = 86,400 B. Summaries: 18,935 B. Reduction = 1 − 18,935/86,400 = 78.1 %. "
-             "A real vibration waveform would make the saving much larger."),
+             "OEE = <strong>Overall Equipment Effectiveness</strong> = Availability × Performance × Quality. Availability = was it "
+             "running, Performance = how fast compared with ideal, Quality = share of good parts. OEE shows how well the line is "
+             "producing <em>now</em>; RUL shows how long it can keep producing.",
+             "1.000 × 0.677 × 0.892 = <strong>0.604</strong>, i.e. the line is about 60 % effective."),
+            ("How did you calculate the 78.1 % data reduction?",
+             "Without the edge, each station would send a raw sample of about 180 bytes every cycle. With the edge, it sends only a "
+             "small summary. We compare the total bytes.",
+             "Raw = 180 B × 160 cycles × 3 stations = 86,400 B. Summaries = 18,935 B. Saving = 1 − 18,935 / 86,400 = <strong>78.1 %</strong>."),
         ],
     ),
     # ------------------------------------------------------------------ 06
@@ -456,81 +330,62 @@ PRACTICALS = [
         title="Blockchain-Based Product Traceability from Raw Material to Retail",
         short="Blockchain Product Traceability", kind="Blockchain",
         blurb="Signed events, Merkle root, proof of work, tamper detection.",
-        keywords="blockchain traceability supply chain hash sha-256 merkle root proof of work nonce difficulty signature hmac ecdsa smart contract chaincode state machine tamper",
-        aim="Develop a <strong>blockchain-based product-traceability</strong> prototype that records a product from raw material to "
-            "finished goods, enforces role-based lifecycle transitions, and <strong>detects tampering</strong> with confirmed records.",
-        concepts=(
-            "<p>A <strong>blockchain</strong> is an append-only chain of blocks shared by all participants. Each block stores the "
-            "<strong>hash of the previous block</strong>, so changing an old record changes every later hash — tampering becomes evident.</p>"
-            + table(["Block field", "Purpose"], [
-                ["index", "Position in the chain"], ["timestamp", "Block creation time"],
-                ["transactions", "Signed product events"], ["merkle_root", "One hash committing to all transactions"],
-                ["previous_hash", "Hash of the previous block (the link)"], ["nonce", "Counter found by mining"],
-                ["hash", "SHA-256 of the header"],
-            ])
-            + "<p><strong>Merkle root:</strong> hash pairs of transaction hashes until one root remains. "
-              "<strong>Proof of work:</strong> increase the nonce until the hash starts with 3 zeros (difficulty 3 → about 16³ = 4,096 tries). "
-              "<strong>Signature:</strong> each actor signs its event (HMAC-SHA256 here; ECDSA in a real system).</p>"
-            + "<p><strong>Smart contract / chaincode rule:</strong> an event is accepted only if the product is in the correct previous "
-              "state, the actor has the required role and the signature verifies.</p>"
-            + table(["Event", "From → To", "Role"], [
-                ["EXTRACT", "CREATED → RAW_MATERIAL", "SUPPLIER"], ["SMELT", "RAW_MATERIAL → STEEL", "STEEL_MILL"],
-                ["FORGE", "STEEL → BILLET", "FORGE_SHOP"], ["MACHINE", "BILLET → COMPONENT", "MACHINE_SHOP"],
-                ["HEAT_TREAT", "COMPONENT → TREATED", "HEAT_TREAT"], ["ASSEMBLE", "TREATED → ASSEMBLY", "ASSEMBLY"],
-                ["QC_PASS", "ASSEMBLY → QC_PASSED", "QC"], ["DISPATCH", "QC_PASSED → IN_TRANSIT", "LOGISTICS"],
-                ["RECEIVE", "IN_TRANSIT → DELIVERED", "RETAILER"],
-            ])
-        ),
-        example=(
-            "<p>Product <code>PUMP-2026-0042</code>: 9 signed events, 3 events per block, mined at difficulty 3.</p>"
-            + table(["Block", "Transactions", "Nonce", "Hash prefix"], [
-                ["0 (genesis)", "—", "794", "<code>00046631246f3d5f…</code>"],
-                ["1", "EXTRACT, SMELT, FORGE", "452", "<code>000ba25f6bd178db…</code>"],
-                ["2", "MACHINE, HEAT_TREAT, ASSEMBLE", "6,180", "<code>000a1d9c6325ac25…</code>"],
-                ["3", "QC_PASS, DISPATCH, RECEIVE", "5,770", "<code>0002d7999cffe586…</code>"],
-            ])
-            + "<p><strong>Tamper test:</strong> in a copy of the chain, <code>mass_kg</code> of the first transaction in block 1 was "
-              "changed from 2400 to 9999. Validation returned:</p>"
-            + formula('{"detected": true, "first_error": "block 1: merkle root mismatch"}')
-        ),
-        results=[
-            ("Chain", "4 blocks (genesis + 3), 9 transactions, difficulty 3"),
-            ("Validation", "valid = true, 9/9 signatures valid, final state DELIVERED"),
-            ("Tamper detection", "mass_kg 2400 → 9999 detected as “block 1: merkle root mismatch”"),
-            ("Journey", "Barbil, Odisha (ore) → Bhilai (steel) → Chakan, Pune (forge … QC, dispatch) → Pune retail"),
-        ],
+        keywords="blockchain traceability supply chain hash sha-256 merkle root proof of work nonce difficulty signature hmac ecdsa smart contract chaincode state machine tamper permissioned",
         viva=[
             ("What is blockchain and why use it for traceability?",
-             "A shared, append-only ledger where each block is linked to the previous one by its hash. All partners (supplier, factory, "
-             "logistics, retailer) see the same history, and any edit is evident. It does not make data true; it makes tampering detectable."),
+             "A blockchain is a <strong>shared digital record book</strong> where records are added in blocks, and each block is "
+             "linked to the previous one by a hash. Once written, any change to old data is easily detected. Every partner has the "
+             "same copy, so no single company can secretly edit the history.",
+             "Our pump <code>PUMP-2026-0042</code> is tracked from iron ore in Odisha to steel, forging, machining, QC, dispatch and "
+             "delivery to a Pune retailer: 9 events, all on the chain."),
             ("What does a block contain?",
-             "Index, timestamp, transactions, Merkle root, previous block hash, nonce and its own SHA-256 hash. The previous hash is the "
-             "“chain” link."),
+             "Index (position), timestamp, transactions (the events), <strong>Merkle root</strong> (one hash of all transactions), "
+             "the <strong>previous block's hash</strong>, a <strong>nonce</strong> (the number found by mining) and the block's own "
+             "SHA-256 hash.",
+             "Block 1 holds the EXTRACT, SMELT and FORGE events, its nonce is 452, and its hash starts with <code>000ba25f…</code>."),
             ("How does hash chaining make tampering evident?",
-             "Changing a transaction changes its hash → the Merkle root → the block hash. The next block still stores the old hash, so the "
-             "link breaks and every later block becomes invalid."),
-            ("What is a Merkle root and why use it?",
-             "Transaction hashes are hashed in pairs until one root hash remains. It commits to all transactions with one value, lets you "
-             "prove one transaction is in a block with only log₂n hashes, and shows which transaction changed."),
+             "A hash is a fingerprint of data: change one character and the hash changes completely. Each block stores the previous "
+             "block's hash. If someone edits an old block, its hash changes and no longer matches what the next block stored, so the "
+             "chain breaks.",
+             "It is like a numbered, sealed register: if one page is changed, the seal number written on the next page no longer "
+             "matches, so the change is obvious."),
+            ("What is a Merkle root and why is it used?",
+             "Transaction hashes are paired and hashed again and again until one final hash remains: the Merkle root. It represents "
+             "all transactions with one value, and any change to any transaction changes the root. It also lets you prove that one "
+             "transaction is in a block using only a few hashes (log₂ n).",
+             "Four transactions A, B, C, D → hash(AB) and hash(CD) → hash(ABCD) = Merkle root. Change C and the root changes."),
             ("What is proof of work? What difficulty did you use?",
-             "Mining increases the nonce until the block hash starts with a set number of zeros. Difficulty 3 = hash starts with “000”, "
-             "about 16³ = 4,096 attempts. It makes rewriting history costly, but does not prove the data is true."),
-            ("Why sign transactions? HMAC vs ECDSA?",
-             "The signature proves <em>who</em> created the event and that it was not altered. We used HMAC-SHA256 (shared secret, "
-             "simple for a lab); a real system uses ECDSA key pairs so anyone can verify with the public key."),
-            ("What is a smart contract / chaincode here?",
-             "Code that enforces business rules before a transaction is accepted: correct previous state, correct role, valid signature. "
-             "Example: a retailer cannot record RECEIVE before DISPATCH, and a machine shop cannot record QC_PASS."),
-            ("Difference between a hash chain and a blockchain?",
-             "A hash chain only links records by hash. A blockchain adds consensus (who may append), transaction validity rules and "
-             "usually a Merkle tree — that makes it a multi-party ledger."),
-            ("Explain your tamper demonstration.",
-             "We changed <code>mass_kg</code> from 2400 to 9999 in block 1 of a copy. Validation immediately reported “block 1: merkle root "
-             "mismatch”. Restoring the value made the chain valid again."),
-            ("Public vs permissioned blockchain — what would you use in industry?",
-             "A supply chain of known companies would use a <strong>permissioned</strong> (consortium) chain with PBFT/Raft consensus "
-             "instead of energy-heavy PoW, ECDSA keys, private channels for commercial data and off-chain storage for large documents "
-             "(e.g. Hyperledger Fabric)."),
+             "Mining means trying nonce values 0, 1, 2… until the block's hash starts with a required number of zeros. It takes "
+             "effort to find but is instant to check, which makes rewriting history expensive. Difficulty 3 means the hash must start "
+             "with <code>000</code>, which takes about 16³ = 4,096 tries on average.",
+             "Block 2 needed 6,180 tries but block 1 only 452; it depends on luck."),
+            ("Why are transactions signed? HMAC vs ECDSA?",
+             "A digital signature proves <strong>who</strong> created a transaction and that it was <strong>not changed</strong> "
+             "later. <strong>HMAC-SHA256</strong> uses a shared secret key (simple, good for a lab). <strong>ECDSA</strong> signs with "
+             "a private key, and anyone can verify it with the public key; real blockchains use it.",
+             "Only OdishaOreCo can sign the EXTRACT event; if anyone edits it later, the signature check fails."),
+            ("What is a smart contract (chaincode) in your practical?",
+             "A smart contract (called chaincode in Hyperledger Fabric) is code that automatically checks rules before a transaction "
+             "is accepted. Our rules: the product must be in the right previous state, the actor must have the right role, and the "
+             "signature must be valid. The product's life is a fixed sequence of 9 states.",
+             "A retailer cannot record RECEIVE before Logistics records DISPATCH, and a machine shop cannot record QC_PASS; the "
+             "contract rejects both."),
+            ("What is the difference between a hash chain and a blockchain?",
+             "A hash chain only links records using hashes. A blockchain adds rules for who may add blocks (consensus), rules for "
+             "valid transactions, and usually a Merkle tree for grouping them. So a blockchain is a hash chain plus agreement among "
+             "many parties.",
+             "A personal log file protected with hashes is a hash chain; Bitcoin or a Hyperledger Fabric network, where many parties "
+             "agree on each block, is a blockchain."),
+            ("Explain your tamper test.",
+             "We copied the chain and changed one value in block 1, then ran validation. Validation recalculates every hash and "
+             "immediately found the mismatch. When we restored the value, the chain was valid again.",
+             "<code>mass_kg</code> changed from 2400 to 9999 → result: <code>\"block 1: merkle root mismatch\"</code>."),
+            ("Public vs permissioned blockchain: which would you use in industry?",
+             "In a <strong>public</strong> blockchain anyone can join and mine (Bitcoin, Ethereum). In a <strong>permissioned</strong> "
+             "blockchain only approved, known companies can join. A supply chain would use a permissioned chain with fast agreement "
+             "methods like PBFT or Raft instead of energy-heavy proof of work, plus ECDSA keys, private data channels and large "
+             "files stored off-chain.",
+             "A Hyperledger Fabric network shared by the supplier, steel mill, factory, logistics company and retailer."),
         ],
     ),
     # ------------------------------------------------------------------ 07
@@ -539,81 +394,56 @@ PRACTICALS = [
         title="End-to-End Smart-Manufacturing Monitoring with Cloud Dashboard and Anomaly Alerts",
         short="End-to-End Smart-Manufacturing Monitoring", kind="IIoT · Cloud · OEE",
         blurb="3 machines → MQTT → cloud alerts (limit + z-score) → OEE.",
-        keywords="smart manufacturing monitoring cloud dashboard anomaly alert z-score threshold cooldown oee isa-95 mqtt shopfloor cnc press compressor",
-        aim="Design an <strong>end-to-end smart-manufacturing monitoring</strong> solution for a simulated shop floor: IIoT telemetry, "
-            "an MQTT broker, a cloud dashboard, an <strong>anomaly-alert engine</strong> and <strong>OEE</strong> reporting.",
-        concepts=(
-            table(["ISA-95 layer", "Role", "This practical"], [
-                ["L0/L1", "Sensors and controllers", "Simulated CNC, press, compressor tags"],
-                ["L2", "Supervisory monitoring", "MQTT publisher per machine"],
-                ["L3", "Operations management", "Cloud monitor, alerts, OEE"],
-                ["L4", "Business planning", "Dashboard for the plant manager"],
-            ])
-            + "<p><strong>Topic:</strong> <code>shopfloor/{machine}/telemetry</code>; the cloud subscribes to "
-              "<code>shopfloor/+/telemetry</code> (port 18831), so a new machine needs no subscriber change.</p>"
-            + "<p><strong>Two detectors on every message:</strong></p>"
-            + steps(["<strong>Static limit</strong> — e.g. CNC vibration &gt; 2.8 mm/s, compressor pressure &lt; 6.5 bar, press temperature &gt; 62 °C.",
-                     "<strong>Rolling z-score</strong> — over the last 25 samples: <code>z = (x − mean) / std</code>; alert if |z| &gt; 3.5."])
-            + "<p><strong>Cooldown:</strong> at most one alert per machine every 2.5 s, to avoid an alert flood.</p>"
-            + formula("OEE = Availability × Performance × Quality\n"
-                      "Availability = fraction of samples in RUNNING state,  Quality = good / count")
-            + table(["Machine", "Injected fault", "At sample", "Signature"], [
-                ["CNC-01", "Bearing damage", "20", "Vibration ramp, temperature rise"],
-                ["PRESS-02", "Motor overheating", "30", "Temperature and current rise"],
-                ["COMP-03", "Air leak", "40", "Pressure drop, current rise"],
-            ])
-        ),
-        example=(
-            flow(["CNC-01, PRESS-02, COMP-03<br><small>publishers</small>", "MQTT broker<br><small>shopfloor/+/telemetry</small>",
-                  "Cloud monitor<br><small>limit + z-score</small>", "Alert engine<br><small>2.5 s cooldown</small>",
-                  "OEE dashboard<br><small>per machine + line</small>"])
-            + table(["Machine", "Fault start", "First alert", "Delay", "Why"], [
-                ["CNC-01", "20", "27", "7 samples", "vibration 2.93 &gt; 2.8"],
-                ["PRESS-02", "30", "45", "15 samples", "62 °C limit far above normal 48 °C"],
-                ["COMP-03", "40", "42", "2 samples", "pressure z-score 3.7 (fast drop)"],
-            ])
-            + table(["Machine", "Availability", "Performance", "Quality", "OEE"], [
-                ["CNC-01", "0.333", "0.478", "0.972", "0.155"], ["PRESS-02", "0.500", "0.642", "0.972", "0.312"],
-                ["COMP-03", "0.667", "0.806", "0.972", "0.522"], ["<strong>Line</strong>", "—", "—", "—", "<strong>0.330</strong>"],
-            ])
-        ),
-        results=[
-            ("Messages", "180 (60 samples × 3 machines, 0.18 s interval)"),
-            ("Alerts", "7 deduplicated alerts; all 3 faults detected, none before injection"),
-            ("First-alert delays", "CNC 7, PRESS 15, COMP 2 samples"),
-            ("Line OEE", "0.330 (average of 0.155, 0.312, 0.522)"),
-        ],
+        keywords="smart manufacturing monitoring cloud dashboard anomaly alert z-score threshold limit cooldown debounce oee isa-95 mqtt shopfloor cnc press compressor",
         viva=[
-            ("What is smart manufacturing? Explain your end-to-end chain.",
-             "Using connected sensors, data and analytics to monitor and improve production. Chain: machines publish telemetry over MQTT → "
-             "broker → cloud monitor detects anomalies → alert engine notifies → dashboard shows machine state and OEE."),
-            ("What are the ISA-95 layers?",
-             "L0/L1 sensors and controllers, L2 supervisory monitoring, L3 operations management (MES, alerts, OEE), L4 business planning "
-             "(ERP, manager dashboard). A sensor value is L0/L1, a KPI is L3, a production decision is L4."),
+            ("What is smart manufacturing? Explain your end-to-end system.",
+             "Smart manufacturing means using connected sensors, data and software to <strong>monitor and improve production in "
+             "real time</strong>. Our chain: machines send sensor data over MQTT → broker → a cloud monitor checks for problems → "
+             "an alert engine notifies → a dashboard shows machine status and OEE.",
+             "CNC-01, PRESS-02 and COMP-03 sent 180 messages; the cloud raised 7 alerts and showed line OEE 0.330."),
+            ("What are the ISA-95 levels?",
+             "ISA-95 is a standard that divides a factory's systems into levels: <strong>L0/L1</strong> sensors and controllers, "
+             "<strong>L2</strong> supervisory monitoring (SCADA), <strong>L3</strong> operations management (MES), "
+             "<strong>L4</strong> business planning (ERP).",
+             "A vibration reading is L0/L1, OEE is L3, and a decision to buy a new machine is L4."),
             ("Why use the topic shopfloor/+/telemetry?",
-             "The machine name is one topic level, so <code>+</code> receives every machine with one subscription. Adding a new machine "
-             "needs no change, and access can be controlled per machine."),
-            ("What is a z-score and how is it used for anomaly detection?",
-             "<code>z = (value − mean) / std</code> over the last 25 samples: how many standard deviations a value is from normal. "
-             "If |z| &gt; 3.5 it is an outlier. Example: compressor pressure z-score 3.7 raised an alert 2 samples after the leak started."),
-            ("Why use both static limits and z-score?",
-             "A static limit catches known failures and is easy to explain (CNC vibration 2.93 &gt; 2.8). A z-score adapts to the normal band "
-             "and catches a fast drift before it crosses the limit. Together they cover known and unknown faults."),
+             "Each machine publishes on <code>shopfloor/&lt;machine name&gt;/telemetry</code>. The cloud subscribes once to "
+             "<code>shopfloor/+/telemetry</code>, where <code>+</code> matches any single machine name, so a new machine is picked "
+             "up automatically.",
+             "Adding a new machine “LATHE-04” that publishes to <code>shopfloor/LATHE-04/telemetry</code> needs no change in the cloud."),
+            ("What is a z-score and how did you use it?",
+             "<code>z = (value − average) ÷ standard deviation</code>. It tells how many “steps of normal variation” a value is away "
+             "from normal. We use the last 25 samples; if |z| is more than <strong>3.5</strong>, the value is unusual and an alert "
+             "is raised.",
+             "Compressor pressure dropped fast after the air leak; z-score 3.7 &gt; 3.5 raised an alert just 2 samples after the fault started."),
+            ("Why use both fixed limits and the z-score?",
+             "A fixed limit catches known dangerous levels and is easy for operators to understand. A z-score catches sudden unusual "
+             "changes even before a limit is crossed. Together they catch both known and unknown problems.",
+             "The CNC bearing fault was caught by the limit (vibration 2.93 &gt; 2.8 mm/s); the compressor leak was caught first by "
+             "the z-score (3.7)."),
             ("What is the alert cooldown? Is it the same as debouncing?",
-             "Cooldown allows max one alert per machine per 2.5 s, so one fault does not send dozens of alerts (7 alerts in total here). "
-             "Debouncing needs the signal to stay abnormal for some time; cooldown only limits notification rate."),
-            ("What is OEE and how did you compute it?",
-             "Overall Equipment Effectiveness = Availability × Performance × Quality. Availability = share of samples RUNNING, Performance "
-             "= count vs ideal count, Quality = good/count. Example CNC-01: 0.333 × 0.478 × 0.972 = 0.155."),
+             "<strong>Cooldown:</strong> after an alert, the same machine cannot send another alert for 2.5 s, so one fault does not "
+             "produce dozens of repeated alerts. <strong>Debouncing</strong> is different: it waits until a signal stays abnormal "
+             "for some time before giving the first alert.",
+             "Without cooldown, CNC-01 would alert at every sample above 2.8 mm/s; with cooldown there were only 7 alerts in total."),
+            ("What is OEE and how did you calculate it?",
+             "OEE = <strong>Availability × Performance × Quality</strong>. Availability = share of samples where the machine was "
+             "RUNNING. Performance = actual parts compared with ideal parts. Quality = good parts ÷ total parts.",
+             "CNC-01: 0.333 × 0.478 × 0.972 = <strong>0.155</strong> (15.5 %)."),
             ("Why is the line OEE only 0.330?",
-             "All three machines were deliberately degraded and the average covers the degraded period. It shows the KPI reacts to the same "
-             "events as the alerts — it is a demonstration, not a benchmark."),
-            ("Why was the press detected late and the compressor early?",
-             "The press limit (62 °C) is far above its normal 48 °C band, so the ramp took 15 samples to cross it. Compressor pressure fell "
-             "fast relative to its normal variation, so the z-score caught it in 2 samples. Lower limits = earlier alerts but more false alarms."),
-            ("Why separate the alert engine from the dashboard?",
-             "The dashboard is only a display and may be closed or slow; the alert engine must run all the time. Separating them lets the "
-             "same alerts go to CMMS, e-mail or SMS. Production would also add TLS, a time-series database and edge store-and-forward."),
+             "All three machines were deliberately given faults and stayed DEGRADED for a large part of the run, so availability and "
+             "performance fell. The line value is the average of the three machines. It shows that OEE reacts to faults; it is not a "
+             "real factory benchmark.",
+             "(0.155 + 0.312 + 0.522) ÷ 3 = <strong>0.330</strong>."),
+            ("Why was the press fault detected late and the compressor fault early?",
+             "Detection speed depends on the limit and on how fast the signal changes. The press limit (62 °C) is far above its normal "
+             "48 °C, so the slow temperature rise took 15 samples to cross it. The compressor pressure dropped fast compared with "
+             "its normal variation, so the z-score caught it in 2 samples. Lower limits catch faults earlier but give more false alarms.",
+             "Delay after the fault started: CNC 7 samples, PRESS 15 samples, COMP 2 samples."),
+            ("Why keep the alert engine separate from the dashboard?",
+             "The dashboard is only for viewing and may be closed or slow. The alert engine must run all the time. Keeping them "
+             "separate also lets alerts go to SMS, e-mail or a maintenance system without depending on the dashboard.",
+             "At night, when nobody has the dashboard open, a PRESS-02 overheating alert still reaches the maintenance engineer by SMS."),
         ],
     ),
     # ------------------------------------------------------------------ 08
@@ -622,93 +452,367 @@ PRACTICALS = [
         title="Digital-Maturity Assessment, RAMI 4.0 Risk Mapping and Transformation ROI",
         short="Digital Maturity, RAMI 4.0 and ROI", kind="Strategy · Risk · ROI",
         blurb="Maturity score, RAMI risk map, roadmap, NPV/IRR/payback.",
-        keywords="digital maturity assessment transformation rami 4.0 cybersecurity risk roadmap roi npv irr payback sensitivity sme acatech impuls",
-        aim="Conduct a <strong>digital-maturity assessment</strong> and prepare a <strong>transformation roadmap</strong> for a "
-            "simulated manufacturing SME, including <strong>RAMI 4.0</strong> cybersecurity risk mapping, a phased plan and an "
-            "<strong>ROI analysis</strong> (NPV, IRR, payback, sensitivity).",
-        concepts=(
-            "<p><strong>Case company (simulated):</strong> Shree Precision Components Pvt Ltd, Chakan, Pune — automotive tier-2, "
-            "120 employees, ₹42 crore turnover; ERP for accounts, Excel for quality, standalone CNCs.</p>"
-            + table(["Level", "Name", "Meaning"], [
-                ["1", "Initial", "Ad hoc, paper-based"], ["2", "Developing", "Some tools, isolated pilots"],
-                ["3", "Defined", "Documented, repeatable (<strong>target</strong>)"], ["4", "Managed", "Measured with KPIs, integrated"],
-                ["5", "Optimised", "Predictive, continuously improved"],
-            ])
-            + "<p>8 weighted dimensions (adapted from acatech Industrie 4.0 Maturity Index and IMPULS). "
-              "<code>Overall = Σ weight × score</code>; <code>Priority = weight × (3.0 − score)</code>.</p>"
-            + "<p><strong>RAMI 4.0</strong> (Reference Architectural Model Industrie 4.0) has 3 axes:</p>"
-            + steps(["<strong>Layers:</strong> Asset, Integration, Communication, Information, Functional, Business.",
-                     "<strong>Life cycle:</strong> type and instance.",
-                     "<strong>Hierarchy levels:</strong> field device, control device, station, work centre, enterprise."])
-            + "<p>Risk score = <strong>Likelihood × Impact</strong>: ≥20 Critical, ≥12 High, ≥6 Medium, else Low.</p>"
-            + formula("NPV = Σ (t = 0..5) (Benefit_t − Capex_t − Opex_t) / (1 + r)^t ,   r = 12 %\n"
-                      "IRR = rate where NPV = 0      Payback = time until cumulative cash flow ≥ 0")
-        ),
-        example=(
-            table(["Dimension", "Weight", "Score /5", "Priority"], [
-                ["Cybersecurity and governance", "0.15", "1.60", "<strong>0.210</strong>"],
-                ["Smart factory and automation", "0.20", "2.00", "<strong>0.200</strong>"],
-                ["Data and connectivity", "0.15", "2.40", "0.090"],
-                ["Strategy and leadership", "0.15", "3.00", "0.000"],
-                ["<strong>Overall</strong>", "1.00", "<strong>2.34</strong>", "Developing"],
-            ])
-            + table(["ID", "Risk", "RAMI layer", "L × I", "Severity"], [
-                ["R2", "Flat OT network, no DMZ to ERP", "Integration", "5 × 5 = 25", "Critical"],
-                ["R1", "Legacy CNC controllers, unsupported OS", "Asset", "5 × 4 = 20", "Critical"],
-                ["R3", "Modbus-TCP without authentication", "Communication", "4 × 4 = 16", "High"],
-                ["R6", "Unmanaged supplier remote access", "Business", "3 × 5 = 15", "High"],
-            ])
-            + table(["Phase", "Months", "Name", "Capex (₹ cr)", "Run-rate benefit (₹ cr)"], [
-                ["1", "0–6", "Connect and secure", "0.55", "0.45"],
-                ["2", "6–18", "Visualise and predict", "0.80", "1.10"],
-                ["3", "18–36", "Optimise and scale", "0.40", "1.75"],
-            ])
-            + table(["Year", "0", "1", "2", "3", "4", "5"], [
-                ["Net cash flow", "−0.67", "−0.47", "0.58", "1.63", "1.63", "1.63"],
-                ["Cumulative", "−0.67", "−1.14", "−0.56", "1.07", "2.70", "4.33"],
-            ])
-        ),
-        results=[
-            ("Maturity", "2.34 / 5 — Developing (target 3.0)"),
-            ("Biggest gaps", "Cybersecurity 1.60, smart factory 2.00; strategy already 3.00"),
-            ("Critical risks", "R2 flat OT/IT network (25), R1 legacy CNC controllers (20)"),
-            ("Investment", "Capex ₹1.75 crore over 3 phases / 36 months"),
-            ("NPV @ 12 % / IRR / Payback", "₹2.49 crore / 63.5 % / 2.34 years"),
-            ("Simple 5-year ROI", "189.4 %"),
-            ("Sensitivity", "NPV ₹1.57 crore at −20 % benefit, ₹3.42 crore at +20 %"),
-        ],
+        keywords="digital maturity assessment transformation rami 4.0 cybersecurity risk roadmap roi npv irr payback sensitivity sme priority",
         viva=[
             ("What is digital transformation and a digital-maturity assessment?",
-             "Digital transformation = using digital technology to change how a company operates and creates value. A maturity assessment "
-             "scores where the company stands today (1–5 per dimension) to decide what to fix first. Our SME scored 2.34 / 5 (Developing)."),
+             "<strong>Digital transformation</strong> means using digital technology (sensors, data, cloud, AI) to change how a "
+             "company works and earns money. A <strong>digital-maturity assessment</strong> measures how digitally advanced a "
+             "company is today, on a 1–5 scale, to decide what to improve first.",
+             "Our simulated SME (120 employees, ₹42 crore turnover, Excel for quality, standalone CNCs) scored <strong>2.34 / 5 — "
+             "Developing</strong>."),
             ("How was the maturity score calculated?",
-             "Each dimension has 4–5 questions scored 1–5; dimension score = average. Overall = Σ weight × score. Example: cybersecurity "
-             "1.60 × 0.15 + smart factory 2.00 × 0.20 + … = 2.34."),
-            ("Why target level 3 and not level 5?",
-             "Level 3 (defined, repeatable) captures most of the value for an SME. Level 5 costs far more than it returns and would divert "
-             "money from the basic connectivity and security gaps blocking progress."),
-            ("How is the priority score computed?",
-             "Priority = weight × gap to target (3.0 − score). Cybersecurity: 0.15 × 1.40 = 0.210 (highest). Weighting stops a low-importance "
-             "dimension with a big gap from outranking an important one."),
+             "There are 8 areas (dimensions) such as cybersecurity, smart factory, data, people and strategy. Each has 4–5 questions "
+             "scored 1–5, and the dimension score is their average. Each dimension has a weight; the overall score = the sum of "
+             "weight × score.",
+             "Cybersecurity 1.60 × 0.15 + Smart factory 2.00 × 0.20 + Strategy 3.00 × 0.15 + … = <strong>2.34</strong>."),
+            ("Why target maturity level 3 and not level 5?",
+             "Level 3 (Defined) means processes are documented and repeatable, and it gives most of the benefit for a small company. "
+             "Reaching level 5 costs much more than it returns. The money is better spent fixing the basic gaps first.",
+             "Spending on AI optimisation (level 5) makes no sense while machines are not even connected and the network is not secure."),
+            ("How is the priority score calculated?",
+             "<strong>Priority = weight × gap</strong>, where gap = 3.0 (target) − current score. It shows which area to fix first, "
+             "considering both how weak the area is and how important it is.",
+             "Cybersecurity: 0.15 × (3.0 − 1.60) = <strong>0.210</strong>, the top priority. Sustainability has a big gap (0.75) but "
+             "a low weight (0.05), so its priority is only 0.038."),
             ("What is RAMI 4.0?",
-             "Reference Architectural Model Industrie 4.0 — a 3-D model: <strong>6 layers</strong> (Asset, Integration, Communication, "
-             "Information, Functional, Business), <strong>life cycle</strong> (type/instance) and <strong>hierarchy levels</strong> "
-             "(field device → enterprise). It gives a common language to place each risk."),
-            ("How did you map and score cyber risks?",
-             "Each risk is placed on a RAMI layer and scored Likelihood × Impact. Example: flat OT network with no DMZ = Integration layer, "
-             "5 × 5 = 25 → Critical; plain Modbus-TCP = Communication layer, 16 → High."),
+             "RAMI 4.0 (<strong>Reference Architectural Model Industrie 4.0</strong>) is a 3-D model from Germany's Industrie 4.0 "
+             "platform for describing any Industry 4.0 system. Axis 1: <strong>6 layers</strong> — Asset, Integration, Communication, "
+             "Information, Functional, Business. Axis 2: <strong>life cycle</strong> — type (design) and instance (the actual "
+             "product). Axis 3: <strong>hierarchy</strong> — field device → control device → station → work centre → enterprise.",
+             "Modbus-TCP data sent without any password is a <strong>Communication</strong>-layer problem at the <strong>station</strong> level."),
+            ("How did you map and score the cyber risks?",
+             "Each risk is placed on a RAMI layer and scored <strong>Risk = Likelihood (1–5) × Impact (1–5)</strong>: 20 or more = "
+             "Critical, 12 or more = High, 6 or more = Medium, otherwise Low. The layer tells us what kind of fix is needed.",
+             "Flat OT network with no DMZ → Integration layer, 5 × 5 = <strong>25, Critical</strong>. Legacy CNC controllers with "
+             "an unsupported OS → Asset layer, 5 × 4 = <strong>20, Critical</strong>."),
             ("Explain the roadmap. Why is security in Phase 1?",
-             "Phase 1 (0–6 m) connect and secure, Phase 2 (6–18 m) visualise and predict, Phase 3 (18–36 m) optimise and scale. Security first "
-             "because an unsegmented network makes every newly connected machine an extra attack path."),
-            ("What is NPV and why discount at 12 %?",
-             "Net Present Value = sum of yearly net cash flows discounted to today. Positive NPV = project creates value. 12 % reflects project "
-             "risk (adoption, technology), not just loan cost; it is a common hurdle rate for Indian SMEs. Our NPV = ₹2.49 crore."),
-            ("What are IRR and payback? What did you get?",
-             "IRR = discount rate where NPV becomes zero → 63.5 % (far above 12 %). Payback = time until cumulative cash turns positive: "
-             "−0.56 at year 2, +1.07 at year 3 → 2 + 0.56/1.63 = <strong>2.34 years</strong>."),
-            ("What is sensitivity analysis and what could make the ROI fail?",
-             "Re-calculate NPV with benefits ±20 %: ₹1.57 crore (−20 %) to ₹3.42 crore (+20 %) — still positive, so the case is robust. "
-             "Risks: lower OEE baseline, delayed connectivity, a cyber incident during rollout, or a customer price cut."),
+             "Three phases over 36 months: <strong>Phase 1</strong> (0–6 months) connect and secure; <strong>Phase 2</strong> "
+             "(6–18 months) visualise and predict; <strong>Phase 3</strong> (18–36 months) optimise and scale. Security comes first "
+             "because connecting machines to an insecure network creates new attack paths.",
+             "Phase 1 (₹0.55 cr): asset register, OT/IT separation with a DMZ, connect 12 machines with sensors. Phase 2 (₹0.80 cr): "
+             "OEE dashboard, predictive maintenance. Phase 3 (₹0.40 cr): AI scheduling, digital twin, ISO 27001."),
+            ("What is NPV and why use a 12 % discount rate?",
+             "NPV (<strong>Net Present Value</strong>) converts all future cash flows into today's value and adds them up. Future "
+             "money is worth less than money today, so each year's amount is divided by (1 + r)<sup>year</sup>. NPV greater than 0 "
+             "means the project creates value. We use 12 % because it reflects the project's risk; it is a common hurdle rate for "
+             "Indian SMEs.",
+             "Year 3's net cash of ₹1.63 crore is worth 1.63 ÷ 1.12³ ≈ ₹1.16 crore today. Total NPV = <strong>₹2.49 crore</strong>."),
+            ("What are IRR and payback? What values did you get?",
+             "<strong>IRR</strong> (Internal Rate of Return) is the discount rate at which NPV becomes zero; higher is better, and it "
+             "is compared with the 12 % hurdle rate. <strong>Payback</strong> is how long it takes for the money earned to cover the "
+             "money spent.",
+             "IRR = <strong>63.5 %</strong>, far above 12 %. Cumulative cash is −0.56 at the end of year 2 and +1.07 at year 3, so "
+             "payback = 2 + 0.56 ÷ 1.63 = <strong>2.34 years</strong>."),
+            ("What is sensitivity analysis? What could make the ROI case fail?",
+             "Sensitivity analysis checks how the result changes if our assumptions are wrong. We changed the benefits by ±20 % and "
+             "recalculated NPV; it stayed positive, so the plan is robust. The case could still fail if the starting OEE is lower than "
+             "assumed, machine connection is delayed, a cyber attack happens during rollout, or a customer cuts prices.",
+             "NPV = ₹1.57 crore at −20 % benefit, ₹2.49 crore as planned, and ₹3.42 crore at +20 % benefit."),
         ],
     ),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Question bank: the manual's own "9. Viva-Voce / Further Work" questions for
+# each practical, answered in the same easy style. (question, answer, example)
+# ---------------------------------------------------------------------------
+BANK = {
+    "p01-iiot-mqtt-sensor-network": [
+        ("Why is MQTT preferred over HTTP for shop-floor telemetry?",
+         "HTTP is request/response: every reading needs a new request (or a keep-alive request), and the server must be "
+         "addressed directly. MQTT keeps <strong>one TCP connection</strong> open, has only a <strong>2-byte fixed header</strong>, "
+         "and the broker separates the sender from the receivers. For thousands of small, frequent readings MQTT uses less "
+         "bandwidth, and QoS and Last Will help it survive a weak network.",
+         "A sensor on a shaky Wi-Fi link: with MQTT QoS 1 a lost reading is resent and the Last Will tells everyone it went "
+         "offline. With HTTP the request simply fails and nobody knows why."),
+        ("What is the difference between QoS 0, 1 and 2?",
+         "<strong>QoS 0</strong>: sent at most once and may be lost. <strong>QoS 1</strong>: sent at least once; the sender "
+         "keeps resending until it gets a PUBACK, so a duplicate is possible. <strong>QoS 2</strong>: delivered exactly once "
+         "using a 4-step handshake, but slower and needs more memory. Monitoring data usually uses QoS 1 and removes duplicates "
+         "with a sequence number.",
+         "Our sensor used QoS 1 and adds <code>seq</code> to every message. If the message with <code>seq=17</code> arrives "
+         "twice, the dashboard simply ignores the second copy."),
+        ("What does the retained flag do?",
+         "The broker keeps the <strong>last retained message</strong> of a topic and sends it straight away to every new "
+         "subscriber. This is good for status and settings. It is <strong>dangerous for measurements</strong>, because a new "
+         "client would receive an old value as if it were current.",
+         "If a 33 °C reading were retained, a dashboard opened an hour later would show 33 °C as “now”, even after the cabinet "
+         "had cooled down. That is why only <code>{\"state\": \"online\"}</code> is retained."),
+        ("How does the Last Will work?",
+         "The client gives its will to the broker when it <strong>connects</strong>. If the broker sees the client disappear "
+         "without saying goodbye (keep-alive timeout or the connection breaks), it publishes the will. If the client "
+         "<strong>disconnects properly</strong>, the will is thrown away.",
+         "Our will is <code>state = offline</code> on the retained status topic, with a 15 s keep-alive. Killing the sensor "
+         "made the broker publish “offline”; stopping it normally did not."),
+        ("Why use a wildcard subscription?",
+         "One subscription can receive several related topics without writing each one in the code. <code>+</code> matches "
+         "<strong>exactly one</strong> level, so it cannot accidentally pick up another zone or another line.",
+         "<code>factory/line-1/zone-a/+</code> gets zone A's temperature, humidity and status, but <strong>not</strong> "
+         "<code>factory/line-1/zone-b/temperature</code>."),
+        ("What further work can be done on this practical?",
+         "Add <strong>TLS and username/password</strong> security, store the data in a time-series database such as "
+         "<strong>InfluxDB</strong>, replace the fixed 32 °C limit with a rolling <strong>z-score or IsolationForest</strong> "
+         "model, and after a reconnect remove duplicates using <code>(sensor_id, seq)</code>.",
+         "With TLS on port 8883 nobody on the plant network can read or fake readings, and InfluxDB + Grafana can show a whole "
+         "week of temperature history."),
+    ],
+    "p02-plc-ladder-logic": [
+        ("What is the PLC scan cycle and why does it matter?",
+         "The PLC copies all inputs into memory, solves the program from <strong>top to bottom</strong>, then writes all outputs, "
+         "and repeats this at a fixed period. It matters because the program always sees one consistent snapshot of the inputs, "
+         "and because the <strong>rung order and the scan time</strong> decide exactly when an output changes.",
+         "Our scan is 50 ms. Because the jam rungs come before the motor rung, the jam latch and the motor stop happen in the "
+         "<strong>same scan</strong> at 3.45 s."),
+        ("Why is the motor contact placed in parallel with the Start button?",
+         "It is the <strong>seal-in (holding) contact</strong>. Once the motor turns ON, its own contact keeps the rung true "
+         "after the operator releases Start. Stop, E-stop or a latched fault, wired in series, break the path and drop the motor.",
+         "Start was pressed at 0.5 s and released at 0.90 s, and the motor kept running until the jam stopped it at 3.45 s."),
+        ("Why use a normally-closed contact for Stop and E-stop?",
+         "This is <strong>fail-safe</strong> wiring. In a healthy circuit the contact is held closed. A broken wire, a loose "
+         "terminal or a lost supply opens the circuit, and the machine stops. A normally-open Stop would fail dangerously: "
+         "the button would silently stop working.",
+         "If the Stop wire comes loose, an NC circuit stops the conveyor at once. With NO wiring the conveyor would keep running "
+         "and pressing Stop would do nothing."),
+        ("How does the TON timer work?",
+         "TON = <strong>on-delay timer</strong>. It counts time while its rung is true. When the time reaches the preset, the "
+         "<strong>done bit</strong> turns ON. If the rung becomes false earlier, the timer resets to zero and the done bit "
+         "clears. It is an on-delay, <strong>not a latch</strong> (the latch is a separate SET coil).",
+         "Preset 0.5 s: a carton blocking the jam sensor for a few hundred milliseconds is ignored, but the real jam from "
+         "3.0 s made the timer finish at 3.45 s and latch the jam."),
+        ("How do you guarantee only one traffic lamp is on?",
+         "Each colour is a separate bit. The transition rung <strong>SETs the next colour and RESETs the current one</strong> "
+         "on the same timer-done condition, in the same scan. The validation checks every scan row that the sum of the three "
+         "lamp bits is never more than 1. A hardware interlock in the lamp wiring would give the same guarantee even if the "
+         "software failed.",
+         "At 6.5 s RED's timer finishes: GREEN is SET and RED is RESET in one scan, so no scan ever shows RED and GREEN together."),
+        ("What further work can be done on this practical?",
+         "Add a <strong>pedestrian request</strong> button that extends the red phase, add a <strong>flashing amber</strong> "
+         "mode (for example at night), and <strong>port the rungs to OpenPLC or a Siemens S7-1200</strong> using the same tag "
+         "names.",
+         "Pedestrian presses the button during GREEN → after AMBER the RED phase lasts longer so people can cross safely."),
+    ],
+    "p03-predictive-maintenance-cmapss": [
+        ("What is remaining useful life and why is it a regression problem?",
+         "RUL is the <strong>number of cycles left before failure</strong>. It is a continuous number that decreases over time, "
+         "so we predict it with <strong>regression</strong>. Classification would only give a rough band (like “healthy / "
+         "failing”) and would lose the distance to failure, which is exactly what maintenance planning needs.",
+         "Classification: “will fail soon: yes”. Regression: “69 cycles left”, which lets the planner pick the exact shift "
+         "for maintenance."),
+        ("Why cap RUL at 125 cycles?",
+         "Above about 125 cycles the engine is healthy and the sensor differences are mostly noise. Capping stops the training "
+         "from being dominated by these long healthy periods and makes the model learn the <strong>wear-out stage</strong>, "
+         "where decisions are actually made.",
+         "An engine with 180 cycles left and one with 140 left look the same on the sensors, so both are labelled 125."),
+        ("Why split by engine rather than by row?",
+         "Rows from one engine are very similar to each other. A row-wise split puts the same engine's data in both training "
+         "and testing, so the model is tested on what it has already seen and the accuracy looks falsely high (<strong>data "
+         "leakage</strong>). Grouping by engine keeps each engine completely on one side.",
+         "If engine 7's cycle 150 is in training and cycle 151 is in testing, the model just copies the nearly identical answer. "
+         "So we used 80 whole engines for training and 20 whole engines for validation."),
+        ("Why is the NASA score asymmetric?",
+         "Predicting the engine will last <strong>longer</strong> than it really does can cause an unplanned failure, which is "
+         "dangerous. Predicting <strong>too early</strong> only costs an extra inspection. So late predictions get a bigger "
+         "exponential penalty: with d = predicted − true, the score uses e<sup>d/10</sup> − 1 when late and "
+         "e<sup>−d/13</sup> − 1 when early.",
+         "20 cycles late: e<sup>2</sup> − 1 ≈ <strong>6.39</strong>. 20 cycles early: e<sup>1.54</sup> − 1 ≈ <strong>3.66</strong>. "
+         "The same error costs almost twice as much when it is late."),
+        ("What are the limits of this model?",
+         "It is trained on <strong>one operating condition and one fault</strong> (FD001, HPC wear). It does not use the full "
+         "shape of the sequence, gives <strong>no uncertainty</strong> estimate, and needs retraining for a different engine "
+         "or operating regime. A real system would add drift monitoring and a safety margin.",
+         "On FD002 (six operating conditions) the model would have to be retrained. A safety margin means acting when the "
+         "predicted RUL drops below, say, 30 cycles, not 0."),
+        ("What further work can be done on this practical?",
+         "Use an <strong>LSTM or temporal CNN</strong> over the full sensor history, use <strong>quantile regression</strong> to "
+         "give a prediction range, and add a <strong>cost model</strong> that turns RUL error into maintenance cost.",
+         "Quantile regression could say “RUL 60–95 cycles, most likely 80”, and the planner schedules for the safe value of 60."),
+    ],
+    "p04-digital-twin-cnc-spindle": [
+        ("What is the difference between a digital shadow and a digital twin?",
+         "A <strong>digital shadow</strong> receives data from the machine but sends nothing back. A <strong>digital twin</strong> "
+         "closes the loop: its estimate or prediction affects a <strong>decision, a set-point or a maintenance action</strong>. "
+         "The difference is the <strong>direction of the arrow</strong>, not how complex the model is.",
+         "A screen that only shows live spindle temperature is a shadow. Our twin, which says “STOP — replace the bearing”, "
+         "is a twin (it would be a full twin if it also cut the feed rate automatically)."),
+        ("Why predict before reading the sensor?",
+         "The prediction is what makes the <strong>residual</strong> meaningful. If the twin just copied the sensor, there is "
+         "no independent value to compare, so a sensor fault or a model mismatch could never be detected. "
+         "<strong>Predict-then-correct</strong> is the basis of every observer and Kalman filter.",
+         "If the coolant pump fails, the real temperature rises above the twin's prediction, and the residual grows to "
+         "“CHECK”. If the twin copied the sensor, the residual would stay 0 and the fault would be invisible."),
+        ("How is bearing wear estimated without a wear sensor?",
+         "Vibration depends on wear and load: <code>v = 1.15 + 3.1·wear + 0.16·load</code>. We <strong>invert</strong> this "
+         "formula to get a noisy wear value from the measured vibration, then <strong>filter</strong> it. The accuracy depends "
+         "on how well the vibration model is calibrated and on there being no other source of vibration.",
+         "Vibration 2.5 mm/s at load 0.5: wear = (2.5 − 1.15 − 0.08) ÷ 3.1 ≈ <strong>0.41</strong>. An unbalanced tool would "
+         "also raise vibration and could be mistaken for wear, which is why calibration matters."),
+        ("Why is the correction gain 0.35 and not 1.0?",
+         "A gain of 1.0 makes the twin equal to the sensor, <strong>including its noise</strong>. 0.35 is a balance: fast "
+         "enough to follow a real temperature change, smooth enough to ignore measurement noise. It is a trade-off between "
+         "tracking and smoothing.",
+         "Twin 40.0 °C, one noisy reading of 43.0 °C: the twin moves to 40 + 0.35 × 3 = <strong>41.05 °C</strong>, not 43 °C. "
+         "If the heat is real, the next readings keep pulling it up."),
+        ("What would a production twin add?",
+         "Parameters <strong>learned from historical data</strong>, a <strong>Kalman filter</strong> with uncertainty, "
+         "<strong>confidence bands on RUL</strong>, <strong>model-drift monitoring</strong>, and a real feedback channel that "
+         "changes coolant flow or feed rate instead of only showing advice.",
+         "When health drops below 55 %, the twin automatically reduces the feed rate and raises coolant flow."),
+        ("What further work can be done on this practical?",
+         "Extend the twin to a <strong>three-axis</strong> model, identify the thermal parameters with <strong>recursive least "
+         "squares</strong>, and connect the advice to a <strong>CMMS work order</strong>.",
+         "Recursive least squares learns the heat-capacity (55) and cooling (0.22) values from real temperature logs instead of "
+         "guessing them, and a STOP advice opens a work order for the maintenance team."),
+    ],
+    "p05-edge-computing-digital-twin": [
+        ("Why run inference at the edge instead of the cloud?",
+         "Because the decision has a <strong>deadline</strong>. A cloud round trip adds network delay and depends on the "
+         "internet link, which a shop-floor loop cannot accept. The edge also <strong>keeps working when the plant loses "
+         "internet</strong>, and it sends <strong>less data</strong> upstream.",
+         "Edge decision 39.79 ms vs a 142 ms cloud round trip (~3.6× faster), and 78.1 % less data sent."),
+        ("What is the trade-off of edge deployment?",
+         "Edge devices have <strong>limited compute</strong>, <strong>model updates are harder</strong>, there are "
+         "<strong>more devices to secure</strong>, and monitoring is spread out. The cloud is still better for training on data "
+         "from the whole fleet and for long-term storage.",
+         "A new RUL model must be tested and installed on all three station nodes; in the cloud it would be updated once."),
+        ("Why use a rolling buffer instead of the whole history?",
+         "The model expects a <strong>fixed-size feature vector</strong>, and the edge has limited memory. An 8-cycle window "
+         "captures the recent trend and keeps each prediction <strong>O(1)</strong>, the same cost every cycle. A longer window "
+         "would be smoother but would react more slowly.",
+         "At cycle 20 or cycle 2,000 the node computes features from the same 8 values, so time and memory never grow."),
+        ("How is the line RUL computed?",
+         "It is the <strong>minimum RUL</strong> of all stations, because a serial line cannot produce more than its "
+         "<strong>bottleneck</strong>. A more detailed model would include buffers and parallel stations, but the minimum is "
+         "the right first approximation for a serial line.",
+         "Press 28.5, Weld 24.1, Paint 25.7 → line RUL = <strong>24.1</strong>. With two parallel weld cells the line could "
+         "still run at half speed, so the minimum would be too pessimistic."),
+        ("What does OEE tell a plant manager that RUL does not?",
+         "OEE (availability × performance × quality) tells how efficiently the line is producing <strong>right now</strong>. "
+         "RUL is a <strong>forward-looking</strong> health estimate. A line can have acceptable OEE today and a short RUL; "
+         "that is exactly our result at cycle 160.",
+         "Cycle 160: OEE <strong>0.604</strong> (still producing) but line RUL only <strong>24.1</strong> (WATCH) → keep "
+         "producing, but plan maintenance now."),
+        ("What further work can be done on this practical?",
+         "Use a real edge runtime (<strong>Docker + ONNX Runtime</strong>), add <strong>model-drift detection</strong>, take "
+         "data through <strong>OPC-UA</strong>, and compare a gradient-boosted model <strong>quantised</strong> for the edge.",
+         "Export the model to ONNX, run it in a Docker container on an industrial PC next to the weld station, and raise a "
+         "drift alert when today's sensor values no longer look like the training data."),
+    ],
+    "p06-blockchain-traceability": [
+        ("What is the difference between a hash chain and a blockchain?",
+         "A <strong>hash chain</strong> links records by storing the previous record's hash. A <strong>blockchain</strong> adds "
+         "a <strong>consensus rule</strong> (who may add blocks), a <strong>transaction validity rule</strong> (smart contract) "
+         "and usually a <strong>Merkle tree</strong>. The chain is the data structure; consensus and the contract make it a "
+         "ledger shared by many parties.",
+         "A log file protected by hashes is a hash chain. Our ledger, where the ore supplier, steel mill, forge, logistics and "
+         "retailer all follow the same rules, is a blockchain."),
+        ("Why use a Merkle root instead of hashing the concatenated transactions?",
+         "With a Merkle root you can prove one transaction is in a block using only <strong>log₂ n hashes</strong>, without "
+         "downloading the whole block. It also shows <strong>which</strong> transaction changed, because the path to the root "
+         "can be recomputed. One hash of everything joined together can only say “something changed”.",
+         "A block with 8 transactions: the retailer proves the QC_PASS event is inside using only <strong>3 hashes</strong> "
+         "(log₂ 8 = 3) instead of all 8 transactions."),
+        ("What does proof of work actually prove?",
+         "That some <strong>computing effort</strong> was spent to find a nonce that gives a hash below the target. It makes "
+         "rewriting history expensive, because an attacker must redo the work for the changed block <strong>and every later "
+         "block</strong>. It does <strong>not</strong> prove that the data is true.",
+         "Block 1 needed 452 tries and block 2 needed 6,180. Changing block 1 means re-mining blocks 1, 2 and 3. But if a "
+         "supplier signs a wrong weight, proof of work cannot catch it (garbage in, garbage out)."),
+        ("Why is the product lifecycle a state machine?",
+         "Because the <strong>order of events</strong> is part of what traceability means. A QC pass before assembly is invalid, "
+         "no matter who signed it. Writing the allowed transitions into the contract stops this whole class of error when the "
+         "data is written.",
+         "Allowed path: EXTRACT → SMELT → FORGE → MACHINE → HEAT_TREAT → ASSEMBLE → QC_PASS → DISPATCH → RECEIVE. "
+         "A RECEIVE before DISPATCH is rejected."),
+        ("What would you change for a real deployment?",
+         "Use <strong>ECDSA keys</strong> with a public-key registry, a <strong>permissioned consensus</strong> (Raft or PBFT), "
+         "<strong>private channels</strong> for commercial data, <strong>off-chain storage</strong> for certificates and images, "
+         "and <strong>ERP/MES integration</strong> so events are created automatically instead of typed.",
+         "The QC certificate PDF is kept off-chain and only its hash goes on-chain; prices are shared only in a private "
+         "channel between the factory and the retailer."),
+        ("What further work can be done on this practical?",
+         "Deploy the lifecycle contract on a local <strong>Ethereum testnet</strong> (Hardhat/Ganache) or as a "
+         "<strong>Hyperledger Fabric chaincode</strong>, and measure transaction latency and throughput against the Python "
+         "prototype.",
+         "Write the 9-state lifecycle as a Solidity contract on Hardhat and compare how many transactions per second it handles "
+         "with our Python version."),
+    ],
+    "p07-smart-manufacturing-monitoring": [
+        ("Why separate the alert engine from the dashboard?",
+         "The dashboard is only a <strong>display</strong> and may be closed or slow. The alert engine must <strong>run all the "
+         "time</strong> and send notifications on its own. Keeping them separate also lets the same alerts go to a CMMS, "
+         "e-mail or SMS without copying the detection logic.",
+         "At night nobody has the dashboard open, but a PRESS-02 overheating alert still reaches the maintenance engineer by SMS."),
+        ("Why use a rolling z-score instead of only fixed limits?",
+         "A fixed limit encodes a known failure level but ignores the machine's <strong>normal variation</strong>. A rolling "
+         "z-score adapts to the current operating band and catches a <strong>drift before it crosses the limit</strong>. "
+         "Together they cover both known and unknown failures.",
+         "CNC-01 was caught by the limit (vibration 2.93 &gt; 2.8 mm/s). COMP-03's air leak was caught by the z-score (3.7 "
+         "&gt; 3.5) only 2 samples after it started, long before any limit."),
+        ("What does the cooldown do and what does it risk?",
+         "It allows <strong>at most one alert per machine every 2.5 s</strong>, so a long fault does not flood people with "
+         "alerts. The risk: a <strong>second, different fault</strong> on the same machine within those 2.5 s is hidden. A "
+         "real system would apply the cooldown per <strong>machine + reason</strong>.",
+         "CNC-01 sends a vibration alert; 1 s later a temperature alert on CNC-01 is suppressed. Keying on (CNC-01, "
+         "temperature) would let it through."),
+        ("How is OEE calculated and what are its limits?",
+         "<strong>OEE = availability × performance × quality.</strong> Its value depends on how availability and performance "
+         "are defined, and a single number can <strong>hide the cause</strong> of the loss. So it should always be shown split "
+         "into its three factors, as we did.",
+         "CNC-01: 0.333 × 0.478 × 0.972 = 0.155. The single 0.155 hides that the main loss is availability (0.333), not "
+         "quality (0.972)."),
+        ("What would you add before a real deployment?",
+         "<strong>Authentication and TLS</strong> on MQTT, a <strong>time-series database</strong>, "
+         "<strong>store-and-forward</strong> at the edge, alert <strong>acknowledgement and escalation</strong>, an "
+         "<strong>asset hierarchy</strong>, a digital twin for each machine, and <strong>role-based access</strong> on the dashboard.",
+         "If the internet is down for 10 minutes, store-and-forward keeps the readings at the edge and sends them later; an "
+         "alert not acknowledged in 10 minutes is escalated to the shift manager."),
+        ("What further work can be done on this practical?",
+         "Replace the simulated publisher with <strong>OPC-UA tags from a real PLC</strong>, add an "
+         "<strong>IsolationForest</strong> on multivariate windows, and close the loop by <strong>automatically creating a "
+         "maintenance work order</strong> from an alert.",
+         "IsolationForest looks at vibration, temperature and current together, so it can flag a combination that is unusual "
+         "even when each value alone is normal."),
+    ],
+    "p08-digital-maturity-rami-roi": [
+        ("Why not target maturity level 5?",
+         "The last levels cost <strong>much more than they return</strong> for an SME. Level 3 (defined, repeatable, measured) "
+         "captures most of the value. Aiming for 5 would take money away from the <strong>basic connectivity and security "
+         "gaps</strong> that are blocking progress today.",
+         "Our SME is at 2.34. Moving to 3.0 means connecting 12 machines and securing the network, which is far more useful now "
+         "than AI-based self-optimisation (level 5)."),
+        ("How is the priority score computed and why weight it?",
+         "<strong>Priority = weight × gap</strong>. The weight shows how much that dimension matters to the business case; the "
+         "gap shows how far it is from the target of 3.0. Multiplying them stops a low-importance area with a big gap from "
+         "outranking an important area with a moderate gap.",
+         "Cybersecurity: 0.15 × 1.40 = <strong>0.210</strong> (top). Sustainability: 0.05 × 0.75 = <strong>0.038</strong>, so it "
+         "ranks low despite its gap."),
+        ("What is RAMI 4.0 and why use it for risk mapping?",
+         "RAMI 4.0 is a <strong>3-D reference architecture</strong> for Industrie 4.0: <strong>layers</strong> (asset → "
+         "business), <strong>life-cycle phases</strong> (type → instance) and <strong>hierarchy levels</strong> (field device → "
+         "enterprise). It gives everyone a <strong>common language</strong> for where a risk sits, and the position points to "
+         "the fix.",
+         "“No DMZ” is an <strong>Integration-layer</strong> problem with <strong>enterprise-level</strong> impact, which "
+         "immediately suggests the fix: split the network into zones and conduits."),
+        ("Why discount at 12 % and not at the cost of debt?",
+         "The discount rate should reflect the <strong>risk of the project</strong>, not only the cost of borrowing. A "
+         "transformation project has adoption, technology and execution risk, so a rate above the risk-free rate is right. "
+         "<strong>12 %</strong> is a common hurdle rate for an Indian manufacturing SME.",
+         "Even if a bank loan cost less, we still use 12 %: year-3 cash of ₹1.63 cr is worth 1.63 ÷ 1.12³ ≈ ₹1.16 cr today, "
+         "giving NPV ₹2.49 cr."),
+        ("What could make the ROI case fail?",
+         "A <strong>lower OEE baseline</strong> than assumed, a <strong>delay in connecting machines</strong>, a <strong>cyber "
+         "incident</strong> during rollout, or a <strong>customer price cut</strong> that removes the benefit. The sensitivity "
+         "analysis covers the first; the phased roadmap and security-first order reduce the others.",
+         "Even with benefits 20 % lower, NPV is still ₹1.57 cr (positive), so the case survives a moderate shortfall."),
+        ("What further work can be done on this practical?",
+         "Replace interview scores with an <strong>evidence-based audit</strong>, run a <strong>Monte Carlo simulation</strong> "
+         "over benefit and adoption, and extend the roadmap with a <strong>skills plan</strong> and a <strong>vendor-selection "
+         "matrix</strong>.",
+         "Monte Carlo runs thousands of random “what-if” scenarios and reports something like “NPV is positive in most "
+         "scenarios”, instead of just three cases (−20 %, plan, +20 %)."),
+    ],
+}
+
+for _p in PRACTICALS:
+    _p["bank"] = BANK[_p["slug"]]
