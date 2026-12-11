@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exp 10 · Quick Sort — Advanced Algorithms Lab</title>
+<meta name="description" content="Quick Sort: aim, theory, example, Python program, complexity and viva points.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ELAB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="home-link" href="../index.html">← Back to Home</a>
+    <span class="crumb">Advanced Algorithms · 11 of 11</span>
+    <span class="topnav"><a href="exp09-divide-and-conquer.html" title="Previous: Divide and Conquer (Merge Sort)">‹ Prev</a><span class="off">Next ›</span></span>
+  </div>
+</header>
+<main class="wrap page">
+  <div class="page-head">
+    <div class="eyebrow">Experiment 10 <span class="tag tag-divide-and-conquer">Divide and Conquer</span></div>
+    <h1>Quick Sort</h1>
+    <nav class="jump" aria-label="Sections">
+      <a href="#aim">Aim</a><a href="#theory">Theory</a><a href="#example">Example</a>
+      <a href="#program">Program</a><a href="#complexity">Complexity</a><a href="#viva">Viva</a>
+    </nav>
+  </div>
+  
+  <section id="aim" class="card"><h2><span class="sec">A</span>Aim</h2><p>Write a Python program to implement <strong>Quick Sort</strong> to sort an array in ascending order, and display the original and the sorted array.</p></section>
+  <section id="theory" class="card"><h2><span class="sec">B</span>Theory / Definition</h2>
+<p><strong>Quick Sort</strong> is a <strong>Divide and Conquer</strong> sorting algorithm that picks a <strong>pivot</strong>
+and partitions the array around it.</p>
+<p><strong>Why it is used:</strong> it is in-place and usually the fastest sort in practice (good cache use, small constants).</p>
+<p><strong>Working principle:</strong></p>
+<ol class='steps'><li><strong>Divide</strong>: choose a pivot (here the <strong>last element</strong>) and <strong>partition</strong> so that smaller-or-equal elements come before it and larger ones after it. The pivot is now in its final position <code>p</code>.</li><li><strong>Conquer</strong>: recursively sort <code>arr[low..p-1]</code> and <code>arr[p+1..high]</code>.</li><li><strong>Combine</strong>: nothing to do — the array is already sorted.</li></ol><p><strong>Lomuto partition:</strong> <code>i</code> marks the end of the “≤ pivot” region. For each j from low to
+high−1, if <code>arr[j] &lt;= pivot</code>, increment i and swap <code>arr[i]</code>, <code>arr[j]</code>. Finally swap the pivot
+into <code>arr[i+1]</code>.</p></section>
+  <section id="example" class="card"><h2><span class="sec">C</span>Working with a Small Example</h2><p>Input: <code>[45, 12, 89, 23, 56, 10]</code>. <span class='legend'><span class='cell pivot'>&nbsp;</span> = pivot, <span class='cell done'>&nbsp;</span> = final position</span></p><div class="tbl-wrap"><table class="steps-table"><thead><tr><th>Call</th><th>Pivot</th><th>What happens</th><th>Array after partition</th></tr></thead><tbody><tr><td>quick_sort(0, 5)</td><td>10</td><td>No element ≤ 10, so i stays −1; swap pivot to index 0</td><td><span class="arr"><span class="cell pivot">10</span><span class="cell">12</span><span class="cell">89</span><span class="cell">23</span><span class="cell">56</span><span class="cell">45</span></span></td></tr><tr><td>quick_sort(1, 5)</td><td>45</td><td>12 ≤ 45 (i=1), 23 ≤ 45 → swap 89 ↔ 23 (i=2); pivot to index 3</td><td><span class="arr"><span class="cell done">10</span><span class="cell">12</span><span class="cell">23</span><span class="cell pivot">45</span><span class="cell">56</span><span class="cell">89</span></span></td></tr><tr><td>quick_sort(1, 2)</td><td>23</td><td>12 ≤ 23 (i=1); pivot stays at index 2</td><td><span class="arr"><span class="cell done">10</span><span class="cell">12</span><span class="cell pivot">23</span><span class="cell done">45</span><span class="cell">56</span><span class="cell">89</span></span></td></tr><tr><td>quick_sort(4, 5)</td><td>89</td><td>56 ≤ 89 (i=4); pivot stays at index 5</td><td><span class="arr"><span class="cell done">10</span><span class="cell done">12</span><span class="cell done">23</span><span class="cell done">45</span><span class="cell">56</span><span class="cell pivot">89</span></span></td></tr></tbody></table></div><p><strong>Partition with pivot 45, in detail</strong> (sub-array index 1..5):</p><div class="tbl-wrap"><table class=""><thead><tr><th>j</th><th>arr[j]</th><th>arr[j] ≤ 45?</th><th>i</th><th>Array</th></tr></thead><tbody><tr><td>1</td><td>12</td><td>yes → swap arr[1], arr[1]</td><td>1</td><td><code>[10, 12, 89, 23, 56, 45]</code></td></tr><tr><td>2</td><td>89</td><td>no</td><td>1</td><td><code>[10, 12, 89, 23, 56, 45]</code></td></tr><tr><td>3</td><td>23</td><td>yes → swap arr[2], arr[3]</td><td>2</td><td><code>[10, 12, 23, 89, 56, 45]</code></td></tr><tr><td>4</td><td>56</td><td>no</td><td>2</td><td><code>[10, 12, 23, 89, 56, 45]</code></td></tr><tr><td>end</td><td>—</td><td>swap arr[3] ↔ pivot</td><td>p = 3</td><td><code>[10, 12, 23, <b>45</b>, 56, 89]</code></td></tr></tbody></table></div><p><strong>Final output:</strong> <code>[10, 12, 23, 45, 56, 89]</code></p></section>
+  <section id="program" class="card"><h2><span class="sec">D</span>Python Program</h2>
+    <div class="code-box">
+      <div class="code-bar">
+        <span>exp10_quick_sort.py · 22 lines</span>
+        <span class="code-actions">
+          <button type="button" class="copy-btn" data-target="code">Copy Code</button>
+          <a class="dl-btn" href="../../programs/exp10_quick_sort.py" download="exp10_quick_sort.py">Download .py</a>
+        </span>
+      </div>
+      <pre class="code"><code id="code"><span class="tk">def</span> <span class="tf">partition</span>(arr, low, high):
+    pivot = arr[high]                <span class="tc"># last element is the pivot</span>
+    i = low - <span class="tn">1</span>
+    <span class="tk">for</span> j <span class="tk">in</span> <span class="tb">range</span>(low, high):
+        <span class="tk">if</span> arr[j] &lt;= pivot:
+            i += <span class="tn">1</span>
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i + <span class="tn">1</span>], arr[high] = arr[high], arr[i + <span class="tn">1</span>]   <span class="tc"># pivot to final place</span>
+    <span class="tk">return</span> i + <span class="tn">1</span>
+
+
+<span class="tk">def</span> <span class="tf">quick_sort</span>(arr, low, high):
+    <span class="tk">if</span> low &lt; high:
+        p = partition(arr, low, high)
+        quick_sort(arr, low, p - <span class="tn">1</span>)
+        quick_sort(arr, p + <span class="tn">1</span>, high)
+    <span class="tk">return</span> arr
+
+
+data = [<span class="tn">45</span>, <span class="tn">12</span>, <span class="tn">89</span>, <span class="tn">23</span>, <span class="tn">56</span>, <span class="tn">10</span>]
+<span class="tb">print</span>(<span class="ts">"Original array:"</span>, data)
+<span class="tb">print</span>(<span class="ts">"Sorted array:  "</span>, quick_sort(data, <span class="tn">0</span>, <span class="tb">len</span>(data) - <span class="tn">1</span>))
+</code></pre>
+    </div>
+    <h3>Output <small>(captured by running the program)</small></h3>
+    <pre class="output">Original array: [45, 12, 89, 23, 56, 10]
+Sorted array:   [10, 12, 23, 45, 56, 89]</pre>
+  </section>
+  <section id="complexity" class="card"><h2><span class="sec">E</span>Complexity Analysis</h2>
+    <div class="tbl-wrap"><table class="cx">
+      <thead><tr><th>Case</th><th>Time complexity</th></tr></thead>
+      <tbody>
+        <tr><td>Best case</td><td><code>O(n log n)</code></td></tr>
+        <tr><td>Average case</td><td><code>O(n log n)</code></td></tr>
+        <tr><td>Worst case</td><td><code>O(n²)</code></td></tr>
+        <tr class="space"><td>Space complexity</td><td><code>O(log n) avg, O(n) worst</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cx-note"><code>T(n) = T(k) + T(n−1−k) + O(n)</code>. <strong>Best/average</strong> (balanced split): <code>2T(n/2) + O(n) = O(n log n)</code>. <strong>Worst</strong> (pivot always smallest/largest, e.g. already sorted input with last-element pivot): <code>T(n−1) + O(n) = O(n²)</code>. Partitioning is in place; space is only the recursion stack.</p>
+  </section>
+  <section id="viva" class="card"><h2><span class="sec">F</span>Important Viva Points</h2><ul class="viva"><li><strong>Algorithm type:</strong> Divide and Conquer — the work is done in the <em>divide</em> (partition) step.</li><li><strong>Data structure:</strong> Array sorted <strong>in place</strong> + recursion stack.</li><li><strong>Partition scheme:</strong> <strong>Lomuto</strong>, pivot = last element; returns the pivot's final index.</li><li><strong>Limitation:</strong> Worst case O(n²) for sorted / reverse-sorted input; <strong>not stable</strong>.</li><li><strong>Key property:</strong> After one partition the pivot is in its <strong>final sorted position</strong>.</li><li><strong>Viva Q&amp;A:</strong> <em>Q: How do you avoid Quick Sort's worst case?</em><br>A: Choose a random pivot or use median-of-three, so the split is balanced on average.</li></ul></section>
+  <nav class="pager" aria-label="Practical navigation"><a class="pg prev" href="exp09-divide-and-conquer.html"><small>← Previous · Exp 9</small><span>Divide and Conquer (Merge Sort)</span></a><span class="pg empty"></span></nav>
+  <p class="back-bottom"><a href="../index.html">← Back to Home</a> · <a href="#top">Top ↑</a></p>
+</main>
+<footer class="foot"><div class="wrap">Advanced Algorithms Lab · Practical Code &amp; Viva Revision · Content based on the LP-I Advanced Algorithms lab manual.</div></footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

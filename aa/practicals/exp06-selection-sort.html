@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exp 6 · Selection Sort — Advanced Algorithms Lab</title>
+<meta name="description" content="Selection Sort: aim, theory, example, Python program, complexity and viva points.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ELAB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="home-link" href="../index.html">← Back to Home</a>
+    <span class="crumb">Advanced Algorithms · 7 of 11</span>
+    <span class="topnav"><a href="exp05-insertion-sort.html" title="Previous: Insertion Sort">‹ Prev</a><a href="exp07-job-sequencing.html" title="Next: Job Sequencing with Deadlines">Next ›</a></span>
+  </div>
+</header>
+<main class="wrap page">
+  <div class="page-head">
+    <div class="eyebrow">Experiment 6 <span class="tag tag-incremental">Incremental</span></div>
+    <h1>Selection Sort</h1>
+    <nav class="jump" aria-label="Sections">
+      <a href="#aim">Aim</a><a href="#theory">Theory</a><a href="#example">Example</a>
+      <a href="#program">Program</a><a href="#complexity">Complexity</a><a href="#viva">Viva</a>
+    </nav>
+  </div>
+  
+  <section id="aim" class="card"><h2><span class="sec">A</span>Aim</h2><p>Write a Python program to implement <strong>Selection Sort</strong> to sort an array in ascending order, and display the original and the sorted array.</p></section>
+  <section id="theory" class="card"><h2><span class="sec">B</span>Theory / Definition</h2>
+<p><strong>Selection Sort</strong> is a simple <strong>incremental</strong>, comparison-based sorting algorithm. In each pass
+it <em>selects</em> the smallest element of the unsorted part and swaps it to the front.</p>
+<p><strong>Why it is used:</strong> it is very easy to write, sorts in place, and does at most <strong>n − 1 swaps</strong>,
+which helps when writing to memory is costly.</p>
+<p><strong>Working principle:</strong></p>
+<ol class='steps'><li>Split the array into a sorted prefix <code>arr[0..i-1]</code> and unsorted part <code>arr[i..n-1]</code>.</li><li>Find <code>min_index</code> — the position of the smallest element in the unsorted part.</li><li>Swap <code>arr[i]</code> with <code>arr[min_index]</code>; now position i is final.</li><li>Repeat for i = 0 … n−1.</li></ol><p>It is <strong>in-place</strong> but <strong>not stable</strong> (a long swap can change the order of equal elements) and <strong>not adaptive</strong> (same work even if the array is already sorted).</p></section>
+  <section id="example" class="card"><h2><span class="sec">C</span>Working with a Small Example</h2><p>Input: <code>[45, 12, 89, 23, 56, 10]</code>. <span class='legend'><span class='cell hl'>&nbsp;</span> = placed this pass, <span class='cell done'>&nbsp;</span> = sorted</span></p><div class="tbl-wrap"><table class="steps-table"><thead><tr><th>Pass</th><th>Unsorted part</th><th>Min</th><th>Action</th><th>Array after the pass</th></tr></thead><tbody><tr><td>1</td><td>45, 12, 89, 23, 56, 10</td><td>10</td><td>swap 45 ↔ 10</td><td><span class="arr"><span class="cell hl">10</span><span class="cell">12</span><span class="cell">89</span><span class="cell">23</span><span class="cell">56</span><span class="cell">45</span></span></td></tr><tr><td>2</td><td>12, 89, 23, 56, 45</td><td>12</td><td>already in place</td><td><span class="arr"><span class="cell done">10</span><span class="cell hl">12</span><span class="cell">89</span><span class="cell">23</span><span class="cell">56</span><span class="cell">45</span></span></td></tr><tr><td>3</td><td>89, 23, 56, 45</td><td>23</td><td>swap 89 ↔ 23</td><td><span class="arr"><span class="cell done">10</span><span class="cell done">12</span><span class="cell hl">23</span><span class="cell">89</span><span class="cell">56</span><span class="cell">45</span></span></td></tr><tr><td>4</td><td>89, 56, 45</td><td>45</td><td>swap 89 ↔ 45</td><td><span class="arr"><span class="cell done">10</span><span class="cell done">12</span><span class="cell done">23</span><span class="cell hl">45</span><span class="cell">56</span><span class="cell">89</span></span></td></tr><tr><td>5</td><td>56, 89</td><td>56</td><td>already in place</td><td><span class="arr"><span class="cell done">10</span><span class="cell done">12</span><span class="cell done">23</span><span class="cell done">45</span><span class="cell hl">56</span><span class="cell done">89</span></span></td></tr></tbody></table></div><p><strong>Final output:</strong> <code>[10, 12, 23, 45, 56, 89]</code></p></section>
+  <section id="program" class="card"><h2><span class="sec">D</span>Python Program</h2>
+    <div class="code-box">
+      <div class="code-bar">
+        <span>exp06_selection_sort.py · 14 lines</span>
+        <span class="code-actions">
+          <button type="button" class="copy-btn" data-target="code">Copy Code</button>
+          <a class="dl-btn" href="../../programs/exp06_selection_sort.py" download="exp06_selection_sort.py">Download .py</a>
+        </span>
+      </div>
+      <pre class="code"><code id="code"><span class="tk">def</span> <span class="tf">selection_sort</span>(arr):
+    n = <span class="tb">len</span>(arr)
+    <span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(n):
+        min_index = i
+        <span class="tk">for</span> j <span class="tk">in</span> <span class="tb">range</span>(i + <span class="tn">1</span>, n):          <span class="tc"># find minimum of unsorted part</span>
+            <span class="tk">if</span> arr[j] &lt; arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]   <span class="tc"># swap into place</span>
+    <span class="tk">return</span> arr
+
+
+data = [<span class="tn">45</span>, <span class="tn">12</span>, <span class="tn">89</span>, <span class="tn">23</span>, <span class="tn">56</span>, <span class="tn">10</span>]
+<span class="tb">print</span>(<span class="ts">"Original array:"</span>, data)
+<span class="tb">print</span>(<span class="ts">"Sorted array:  "</span>, selection_sort(data))
+</code></pre>
+    </div>
+    <h3>Output <small>(captured by running the program)</small></h3>
+    <pre class="output">Original array: [45, 12, 89, 23, 56, 10]
+Sorted array:   [10, 12, 23, 45, 56, 89]</pre>
+  </section>
+  <section id="complexity" class="card"><h2><span class="sec">E</span>Complexity Analysis</h2>
+    <div class="tbl-wrap"><table class="cx">
+      <thead><tr><th>Case</th><th>Time complexity</th></tr></thead>
+      <tbody>
+        <tr><td>Best case</td><td><code>O(n²)</code></td></tr>
+        <tr><td>Average case</td><td><code>O(n²)</code></td></tr>
+        <tr><td>Worst case</td><td><code>O(n²)</code></td></tr>
+        <tr class="space"><td>Space complexity</td><td><code>O(1)</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cx-note">Pass i makes n − 1 − i comparisons: (n−1) + (n−2) + … + 1 = <code>n(n−1)/2 = O(n²)</code> in <strong>every</strong> case, even for sorted input. Swaps are at most one per pass → O(n). Sorting is in place → O(1) space.</p>
+  </section>
+  <section id="viva" class="card"><h2><span class="sec">F</span>Important Viva Points</h2><ul class="viva"><li><strong>Algorithm type:</strong> Incremental, comparison-based (brute-force selection of the minimum).</li><li><strong>Data structure:</strong> Array (list); sorted prefix + unsorted suffix.</li><li><strong>Key property:</strong> At most <strong>n − 1 swaps</strong> (O(n)) — the fewest swaps of the simple sorts.</li><li><strong>Limitation:</strong> Always O(n²) comparisons; <strong>not stable</strong> and <strong>not adaptive</strong>.</li><li><strong>Number of comparisons:</strong> Exactly <code>n(n−1)/2</code> — for n = 6 that is 15.</li><li><strong>Viva Q&amp;A:</strong> <em>Q: Why is Selection Sort not stable?</em><br>A: The swap can jump over equal elements. Example <code>[5a, 5b, 2]</code>: swapping 5a with 2 gives <code>[2, 5b, 5a]</code>, so the two 5s change order.</li></ul></section>
+  <nav class="pager" aria-label="Practical navigation"><a class="pg prev" href="exp05-insertion-sort.html"><small>← Previous · Exp 5</small><span>Insertion Sort</span></a><a class="pg next" href="exp07-job-sequencing.html"><small>Next · Exp 7 →</small><span>Job Sequencing with Deadlines</span></a></nav>
+  <p class="back-bottom"><a href="../index.html">← Back to Home</a> · <a href="#top">Top ↑</a></p>
+</main>
+<footer class="foot"><div class="wrap">Advanced Algorithms Lab · Practical Code &amp; Viva Revision · Content based on the LP-I Advanced Algorithms lab manual.</div></footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

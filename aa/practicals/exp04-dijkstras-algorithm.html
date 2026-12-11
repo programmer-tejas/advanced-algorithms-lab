@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exp 4 · Dijkstra's Algorithm — Advanced Algorithms Lab</title>
+<meta name="description" content="Dijkstra's Algorithm: aim, theory, example, Python program, complexity and viva points.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ELAB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="home-link" href="../index.html">← Back to Home</a>
+    <span class="crumb">Advanced Algorithms · 5 of 11</span>
+    <span class="topnav"><a href="exp03-kruskals-algorithm.html" title="Previous: Kruskal's Algorithm">‹ Prev</a><a href="exp05-insertion-sort.html" title="Next: Insertion Sort">Next ›</a></span>
+  </div>
+</header>
+<main class="wrap page">
+  <div class="page-head">
+    <div class="eyebrow">Experiment 4 <span class="tag tag-greedy">Greedy</span></div>
+    <h1>Dijkstra's Algorithm</h1>
+    <nav class="jump" aria-label="Sections">
+      <a href="#aim">Aim</a><a href="#theory">Theory</a><a href="#example">Example</a>
+      <a href="#program">Program</a><a href="#complexity">Complexity</a><a href="#viva">Viva</a>
+    </nav>
+  </div>
+  
+  <section id="aim" class="card"><h2><span class="sec">A</span>Aim</h2><p>Write a Python program to implement <strong>Dijkstra's Algorithm</strong> and find the shortest distance from a given source vertex to all other vertices of a weighted graph.</p></section>
+  <section id="theory" class="card"><h2><span class="sec">B</span>Theory / Definition</h2>
+<p><strong>Dijkstra's Algorithm</strong> solves the <strong>single-source shortest path</strong> problem on a graph with
+<strong>non-negative</strong> edge weights. It is a <strong>greedy</strong> algorithm.</p>
+<p><strong>Why it is used:</strong> GPS / map routing, network routing protocols (OSPF), and any problem that needs the
+cheapest path from one source.</p>
+<p><strong>Working principle:</strong></p>
+<ol class='steps'><li>Set <code>dist[source] = 0</code> and every other distance to ∞.</li><li>Pick the <strong>unvisited</strong> vertex u with the <strong>smallest</strong> <code>dist</code>.</li><li>Mark u visited — its distance is now final.</li><li><strong>Relax</strong> each edge (u, v): if <code>dist[u] + w(u, v) &lt; dist[v]</code>, set <code>dist[v] = dist[u] + w</code>.</li><li>Repeat until all reachable vertices are visited.</li></ol><p>It looks like Prim's, but the priority is the <em>total distance from the source</em>, not a single edge weight.</p></section>
+  <section id="example" class="card"><h2><span class="sec">C</span>Working with a Small Example</h2><div class="split"><figure class="graph"><svg viewBox="0 0 380 250" role="img" aria-label="Source 0 — blue edges form the shortest-path tree"><line class="e on" x1="50" y1="50" x2="190" y2="50"/><line class="e on" x1="50" y1="50" x2="50" y2="200"/><line class="e on" x1="190" y1="50" x2="330" y2="50"/><line class="e" x1="190" y1="50" x2="50" y2="200"/><line class="e on" x1="190" y1="50" x2="260" y2="200"/><line class="e" x1="330" y1="50" x2="260" y2="200"/><line class="e" x1="50" y1="200" x2="260" y2="200"/><rect class="wbg" x="109.0" y="40.0" width="22" height="20" rx="4"/><text class="w on" x="120.0" y="55.0">2</text><rect class="wbg" x="39.0" y="115.0" width="22" height="20" rx="4"/><text class="w on" x="50.0" y="130.0">6</text><rect class="wbg" x="249.0" y="40.0" width="22" height="20" rx="4"/><text class="w on" x="260.0" y="55.0">3</text><rect class="wbg" x="109.0" y="115.0" width="22" height="20" rx="4"/><text class="w" x="120.0" y="130.0">8</text><rect class="wbg" x="214.0" y="115.0" width="22" height="20" rx="4"/><text class="w on" x="225.0" y="130.0">5</text><rect class="wbg" x="284.0" y="115.0" width="22" height="20" rx="4"/><text class="w" x="295.0" y="130.0">7</text><rect class="wbg" x="144.0" y="190.0" width="22" height="20" rx="4"/><text class="w" x="155.0" y="205.0">9</text><circle class="n" cx="50" cy="50" r="17"/><text class="nt" x="50" y="55">0</text><text class="nl" x="50" y="24">d=0</text><circle class="n" cx="190" cy="50" r="17"/><text class="nt" x="190" y="55">1</text><text class="nl" x="190" y="24">d=2</text><circle class="n" cx="330" cy="50" r="17"/><text class="nt" x="330" y="55">2</text><text class="nl" x="330" y="24">d=5</text><circle class="n" cx="50" cy="200" r="17"/><text class="nt" x="50" y="205">3</text><text class="nl" x="50" y="236">d=6</text><circle class="n" cx="260" cy="200" r="17"/><text class="nt" x="260" y="205">4</text><text class="nl" x="260" y="236">d=7</text></svg><figcaption>Source 0 — blue edges form the shortest-path tree</figcaption></figure><div><p><strong>Adjacency matrix</strong> (0 = no edge):</p><pre class='plain'>     0  1  2  3  4
+ 0 [ 0  2  0  6  0 ]
+ 1 [ 2  0  3  8  5 ]
+ 2 [ 0  3  0  0  7 ]
+ 3 [ 6  8  0  0  9 ]
+ 4 [ 0  5  7  9  0 ]</pre></div></div><p><strong>Step-by-step (source = 0):</strong></p><div class="tbl-wrap"><table class=""><thead><tr><th>Step</th><th>Vertex finalised</th><th>dist[0..4]</th><th>Relaxations</th></tr></thead><tbody><tr><td>Start</td><td>—</td><td><code>[0, ∞, ∞, ∞, ∞]</code></td><td>—</td></tr><tr><td>1</td><td>0</td><td><code>[0, 2, ∞, 6, ∞]</code></td><td>0→1 = 2, 0→3 = 6</td></tr><tr><td>2</td><td>1</td><td><code>[0, 2, 5, 6, 7]</code></td><td>1→2 = 2+3 = 5, 1→4 = 2+5 = 7, 1→3 = 10 (no)</td></tr><tr><td>3</td><td>2</td><td><code>[0, 2, 5, 6, 7]</code></td><td>2→4 = 5+7 = 12 (no)</td></tr><tr><td>4</td><td>3</td><td><code>[0, 2, 5, 6, 7]</code></td><td>3→4 = 6+9 = 15 (no)</td></tr><tr><td>5</td><td>4</td><td><code>[0, 2, 5, 6, 7]</code></td><td>done</td></tr></tbody></table></div><div class="tbl-wrap"><table class=""><thead><tr><th>Vertex</th><th>Shortest distance</th><th>Path</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>—</td></tr><tr><td>1</td><td>2</td><td>0 → 1</td></tr><tr><td>2</td><td>5</td><td>0 → 1 → 2</td></tr><tr><td>3</td><td>6</td><td>0 → 3</td></tr><tr><td>4</td><td>7</td><td>0 → 1 → 4</td></tr></tbody></table></div></section>
+  <section id="program" class="card"><h2><span class="sec">D</span>Python Program</h2>
+    <div class="code-box">
+      <div class="code-bar">
+        <span>exp04_dijkstras_algorithm.py · 35 lines</span>
+        <span class="code-actions">
+          <button type="button" class="copy-btn" data-target="code">Copy Code</button>
+          <a class="dl-btn" href="../../programs/exp04_dijkstras_algorithm.py" download="exp04_dijkstras_algorithm.py">Download .py</a>
+        </span>
+      </div>
+      <pre class="code"><code id="code">INF = <span class="tb">float</span>(<span class="ts">"inf"</span>)
+
+
+<span class="tk">def</span> <span class="tf">dijkstra</span>(graph, src):
+    n = <span class="tb">len</span>(graph)
+    dist = [INF] * n
+    visited = [<span class="tk">False</span>] * n
+    dist[src] = <span class="tn">0</span>
+    <span class="tk">for</span> _ <span class="tk">in</span> <span class="tb">range</span>(n):
+        <span class="tc"># pick the unvisited vertex with the smallest distance</span>
+        u = <span class="tb">min</span>((v <span class="tk">for</span> v <span class="tk">in</span> <span class="tb">range</span>(n) <span class="tk">if</span> <span class="tk">not</span> visited[v]), key=<span class="tk">lambda</span> v: dist[v])
+        <span class="tk">if</span> dist[u] == INF:
+            <span class="tk">break</span>                    <span class="tc"># rest are unreachable</span>
+        visited[u] = <span class="tk">True</span>
+        <span class="tk">for</span> v <span class="tk">in</span> <span class="tb">range</span>(n):           <span class="tc"># relax edges of u</span>
+            w = graph[u][v]
+            <span class="tk">if</span> w <span class="tk">and</span> <span class="tk">not</span> visited[v] <span class="tk">and</span> dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+    <span class="tk">return</span> dist
+
+
+<span class="tc"># adjacency matrix, 0 means "no edge"</span>
+graph = [
+    [<span class="tn">0</span>, <span class="tn">2</span>, <span class="tn">0</span>, <span class="tn">6</span>, <span class="tn">0</span>],
+    [<span class="tn">2</span>, <span class="tn">0</span>, <span class="tn">3</span>, <span class="tn">8</span>, <span class="tn">5</span>],
+    [<span class="tn">0</span>, <span class="tn">3</span>, <span class="tn">0</span>, <span class="tn">0</span>, <span class="tn">7</span>],
+    [<span class="tn">6</span>, <span class="tn">8</span>, <span class="tn">0</span>, <span class="tn">0</span>, <span class="tn">9</span>],
+    [<span class="tn">0</span>, <span class="tn">5</span>, <span class="tn">7</span>, <span class="tn">9</span>, <span class="tn">0</span>],
+]
+
+source = <span class="tn">0</span>
+dist = dijkstra(graph, source)
+<span class="tb">print</span>(<span class="ts">f"Shortest distances from vertex {source}:"</span>)
+<span class="tk">for</span> v, d <span class="tk">in</span> <span class="tb">enumerate</span>(dist):
+    <span class="tb">print</span>(<span class="ts">f"  to {v} : {d}"</span>)
+</code></pre>
+    </div>
+    <h3>Output <small>(captured by running the program)</small></h3>
+    <pre class="output">Shortest distances from vertex 0:
+  to 0 : 0
+  to 1 : 2
+  to 2 : 5
+  to 3 : 6
+  to 4 : 7</pre>
+  </section>
+  <section id="complexity" class="card"><h2><span class="sec">E</span>Complexity Analysis</h2>
+    <div class="tbl-wrap"><table class="cx">
+      <thead><tr><th>Case</th><th>Time complexity</th></tr></thead>
+      <tbody>
+        <tr><td>Best case</td><td><code>O(V²)</code></td></tr>
+        <tr><td>Average case</td><td><code>O(V²)</code></td></tr>
+        <tr><td>Worst case</td><td><code>O(V²)</code></td></tr>
+        <tr class="space"><td>Space complexity</td><td><code>O(V)</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cx-note">This program uses an <strong>adjacency matrix + linear scan</strong>: V iterations × (O(V) to find the minimum + O(V) to relax) = <code>O(V²)</code>. With an adjacency list + binary heap it is <code>O((V + E) log V)</code>. Extra space O(V) for <code>dist</code> and <code>visited</code> (the V × V matrix itself is O(V²)).</p>
+  </section>
+  <section id="viva" class="card"><h2><span class="sec">F</span>Important Viva Points</h2><ul class="viva"><li><strong>Algorithm type:</strong> Greedy — always finalises the nearest unvisited vertex.</li><li><strong>Data structure:</strong> Adjacency matrix + <code>dist[]</code> and <code>visited[]</code> arrays (a min-heap / priority queue in the optimised version).</li><li><strong>Limitation:</strong> Does <strong>not</strong> work with <strong>negative edge weights</strong> — use Bellman–Ford instead.</li><li><strong>Key step:</strong> <strong>Relaxation</strong>: <code>if dist[u] + w &lt; dist[v]: dist[v] = dist[u] + w</code>.</li><li><strong>Key property:</strong> Once a vertex is visited, its distance is final and never changes.</li><li><strong>Viva Q&amp;A:</strong> <em>Q: Why does Dijkstra fail with negative weights?</em><br>A: A vertex is finalised as soon as it is picked. A negative edge found later could give it a shorter path, but the greedy algorithm never goes back to update it.</li></ul></section>
+  <nav class="pager" aria-label="Practical navigation"><a class="pg prev" href="exp03-kruskals-algorithm.html"><small>← Previous · Exp 3</small><span>Kruskal's Algorithm</span></a><a class="pg next" href="exp05-insertion-sort.html"><small>Next · Exp 5 →</small><span>Insertion Sort</span></a></nav>
+  <p class="back-bottom"><a href="../index.html">← Back to Home</a> · <a href="#top">Top ↑</a></p>
+</main>
+<footer class="foot"><div class="wrap">Advanced Algorithms Lab · Practical Code &amp; Viva Revision · Content based on the LP-I Advanced Algorithms lab manual.</div></footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

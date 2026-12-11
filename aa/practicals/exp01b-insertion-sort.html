@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exp 1B · Insertion Sort — Advanced Algorithms Lab</title>
+<meta name="description" content="Insertion Sort: aim, theory, example, Python program, complexity and viva points.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ELAB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="home-link" href="../index.html">← Back to Home</a>
+    <span class="crumb">Advanced Algorithms · 2 of 11</span>
+    <span class="topnav"><a href="exp01a-merge-sort.html" title="Previous: Merge Sort">‹ Prev</a><a href="exp02-prims-algorithm.html" title="Next: Prim's Algorithm">Next ›</a></span>
+  </div>
+</header>
+<main class="wrap page">
+  <div class="page-head">
+    <div class="eyebrow">Experiment 1 · Part B <span class="tag tag-incremental">Incremental</span></div>
+    <h1>Insertion Sort</h1>
+    <nav class="jump" aria-label="Sections">
+      <a href="#aim">Aim</a><a href="#theory">Theory</a><a href="#example">Example</a>
+      <a href="#program">Program</a><a href="#complexity">Complexity</a><a href="#viva">Viva</a>
+    </nav>
+  </div>
+  
+  <section id="aim" class="card"><h2><span class="sec">A</span>Aim</h2><p>Write a Python program to sort the array <code>45, 12, 89, 23, 56, 10</code> using <strong>Insertion Sort</strong>, display the original and sorted arrays, and state the time complexity.</p></section>
+  <section id="theory" class="card"><h2><span class="sec">B</span>Theory / Definition</h2>
+<p><strong>Insertion Sort</strong> is an <strong>incremental</strong> (decrease and conquer) sorting algorithm.
+It works like sorting playing cards in your hand: pick the next card and insert it at its correct place among the
+cards already sorted.</p>
+<p><strong>Why it is used:</strong> it is simple, sorts <em>in place</em>, is <em>stable</em>, and is very fast for
+small or nearly sorted arrays.</p>
+<p><strong>Working principle:</strong></p>
+<ol class='steps'><li>The array has a <strong>sorted prefix</strong> <code>arr[0..i-1]</code> and an unsorted part <code>arr[i..n-1]</code>.</li><li>Take the next element as the <strong>key</strong> (<code>key = arr[i]</code>).</li><li>Shift every element of the sorted prefix that is <strong>greater than key</strong> one place to the right.</li><li>Put the key into the gap (<code>arr[j+1] = key</code>). Repeat for i = 1 … n−1.</li></ol></section>
+  <section id="example" class="card"><h2><span class="sec">C</span>Working with a Small Example</h2><p>Input: <code>[45, 12, 89, 23, 56, 10]</code>. <span class='legend'><span class='cell hl'>key</span> = inserted element, <span class='cell done'>&nbsp;</span> = sorted prefix</span></p><div class="tbl-wrap"><table class="steps-table"><thead><tr><th>Step</th><th>Key</th><th>Shifted right</th><th>Array after the step</th></tr></thead><tbody><tr><td>Start</td><td>—</td><td>—</td><td><span class="arr"><span class="cell done">45</span><span class="cell">12</span><span class="cell">89</span><span class="cell">23</span><span class="cell">56</span><span class="cell">10</span></span></td></tr><tr><td>i = 1</td><td>12</td><td>45</td><td><span class="arr"><span class="cell hl">12</span><span class="cell done">45</span><span class="cell">89</span><span class="cell">23</span><span class="cell">56</span><span class="cell">10</span></span></td></tr><tr><td>i = 2</td><td>89</td><td>none</td><td><span class="arr"><span class="cell done">12</span><span class="cell done">45</span><span class="cell hl">89</span><span class="cell">23</span><span class="cell">56</span><span class="cell">10</span></span></td></tr><tr><td>i = 3</td><td>23</td><td>89, 45</td><td><span class="arr"><span class="cell done">12</span><span class="cell hl">23</span><span class="cell done">45</span><span class="cell done">89</span><span class="cell">56</span><span class="cell">10</span></span></td></tr><tr><td>i = 4</td><td>56</td><td>89</td><td><span class="arr"><span class="cell done">12</span><span class="cell done">23</span><span class="cell done">45</span><span class="cell hl">56</span><span class="cell done">89</span><span class="cell">10</span></span></td></tr><tr><td>i = 5</td><td>10</td><td>89, 56, 45, 23, 12</td><td><span class="arr"><span class="cell hl">10</span><span class="cell done">12</span><span class="cell done">23</span><span class="cell done">45</span><span class="cell done">56</span><span class="cell done">89</span></span></td></tr></tbody></table></div><p><strong>Final output:</strong> <code>[10, 12, 23, 45, 56, 89]</code></p></section>
+  <section id="program" class="card"><h2><span class="sec">D</span>Python Program</h2>
+    <div class="code-box">
+      <div class="code-bar">
+        <span>exp01b_insertion_sort.py · 14 lines</span>
+        <span class="code-actions">
+          <button type="button" class="copy-btn" data-target="code">Copy Code</button>
+          <a class="dl-btn" href="../../programs/exp01b_insertion_sort.py" download="exp01b_insertion_sort.py">Download .py</a>
+        </span>
+      </div>
+      <pre class="code"><code id="code"><span class="tk">def</span> <span class="tf">insertion_sort</span>(arr):
+    <span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(<span class="tn">1</span>, <span class="tb">len</span>(arr)):
+        key = arr[i]
+        j = i - <span class="tn">1</span>
+        <span class="tk">while</span> j &gt;= <span class="tn">0</span> <span class="tk">and</span> arr[j] &gt; key:   <span class="tc"># shift bigger elements right</span>
+            arr[j + <span class="tn">1</span>] = arr[j]
+            j -= <span class="tn">1</span>
+        arr[j + <span class="tn">1</span>] = key                 <span class="tc"># insert key in its place</span>
+    <span class="tk">return</span> arr
+
+
+data = [<span class="tn">45</span>, <span class="tn">12</span>, <span class="tn">89</span>, <span class="tn">23</span>, <span class="tn">56</span>, <span class="tn">10</span>]
+<span class="tb">print</span>(<span class="ts">"Original array:"</span>, data)
+<span class="tb">print</span>(<span class="ts">"Sorted array:  "</span>, insertion_sort(data))
+</code></pre>
+    </div>
+    <h3>Output <small>(captured by running the program)</small></h3>
+    <pre class="output">Original array: [45, 12, 89, 23, 56, 10]
+Sorted array:   [10, 12, 23, 45, 56, 89]</pre>
+  </section>
+  <section id="complexity" class="card"><h2><span class="sec">E</span>Complexity Analysis</h2>
+    <div class="tbl-wrap"><table class="cx">
+      <thead><tr><th>Case</th><th>Time complexity</th></tr></thead>
+      <tbody>
+        <tr><td>Best case</td><td><code>O(n)</code></td></tr>
+        <tr><td>Average case</td><td><code>O(n²)</code></td></tr>
+        <tr><td>Worst case</td><td><code>O(n²)</code></td></tr>
+        <tr class="space"><td>Space complexity</td><td><code>O(1)</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cx-note"><strong>Best</strong> (already sorted): no shifts, only n−1 comparisons. <strong>Worst</strong> (reverse sorted): 1 + 2 + … + (n−1) = n(n−1)/2 shifts. <strong>Average</strong>: about n(n−1)/4 shifts. Recurrence <code>T(n) = T(n−1) + O(n) = O(n²)</code>. Sorting is done in place, so extra space is O(1).</p>
+  </section>
+  <section id="viva" class="card"><h2><span class="sec">F</span>Important Viva Points</h2><ul class="viva"><li><strong>Algorithm type:</strong> Incremental / decrease and conquer, comparison-based sort.</li><li><strong>Data structure:</strong> Array (list): a sorted prefix that grows by one element each pass.</li><li><strong>Key property:</strong> <strong>Stable</strong>, <strong>in-place</strong> (O(1) space) and <strong>adaptive</strong> (O(n) on already-sorted input).</li><li><strong>Limitation:</strong> O(n²) on large or reverse-sorted input.</li><li><strong>Inner-loop condition:</strong> <code>while j &gt;= 0 and arr[j] &gt; key</code> — strict <code>&gt;</code> keeps it stable.</li><li><strong>Viva Q&amp;A:</strong> <em>Q: When is Insertion Sort the best choice?</em><br>A: For small or nearly sorted arrays. That is why hybrid sorts such as Timsort use it for small runs.</li></ul></section>
+  <nav class="pager" aria-label="Practical navigation"><a class="pg prev" href="exp01a-merge-sort.html"><small>← Previous · Exp 1A</small><span>Merge Sort</span></a><a class="pg next" href="exp02-prims-algorithm.html"><small>Next · Exp 2 →</small><span>Prim's Algorithm</span></a></nav>
+  <p class="back-bottom"><a href="../index.html">← Back to Home</a> · <a href="#top">Top ↑</a></p>
+</main>
+<footer class="foot"><div class="wrap">Advanced Algorithms Lab · Practical Code &amp; Viva Revision · Content based on the LP-I Advanced Algorithms lab manual.</div></footer>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,12 @@
-# Advanced Algorithms Lab: Practical Code & Viva Revision
+# Lab Practical Revision
 
-A small static website for revising the Advanced Algorithms (LP-I) lab practicals.
+A small static website for practical-exam and viva revision. The main link opens a chooser with two labs:
+
+1. **Advanced Algorithms Lab**: Practical Code & Viva Revision (`aa/`)
+2. **Industry 4.0 and Digital Transformation Lab**: Concepts, Key Results & Viva Revision (`idt/`)
+
+## Advanced Algorithms Lab
+
 Each practical has its own page with:
 
 - **Aim**
@@ -12,7 +18,7 @@ Each practical has its own page with:
 
 **Live site:** https://programmer-tejas.github.io/advanced-algorithms-lab/
 
-## Practicals
+### Practicals
 
 The lab manual has 10 experiments. Experiment 1 has two parts, so the site has 11 practical pages.
 
@@ -32,26 +38,48 @@ The lab manual has 10 experiments. Experiment 1 has two parts, so the site has 1
 
 Each program needs only Python 3 and no extra packages: `python3 programs/exp07_job_sequencing.py`
 
+## Industry 4.0 and Digital Transformation Lab
+
+IDT is a theory subject, so each of its 8 practical pages has: **Aim**, **Key Concepts** (in simple words), a
+**Working & Example** section with the manual's numbers, **Key Results to Remember**, and the **Top 10 Viva
+Questions** with short answers. A "Hide answers" button turns the questions into a self-test.
+
+| # | Practical |
+|---|-----------|
+| 01 | IIoT Sensor Network over MQTT with Real-Time Visualisation |
+| 02 | PLC Ladder Logic for a Conveyor and a Traffic Light |
+| 03 | Predictive Maintenance on NASA C-MAPSS with Machine Learning |
+| 04 | Digital Twin Dashboard for a CNC Spindle |
+| 05 | Edge-Computing Digital Twin with Predictive Analytics |
+| 06 | Blockchain-Based Product Traceability |
+| 07 | End-to-End Smart-Manufacturing Monitoring |
+| 08 | Digital-Maturity Assessment, RAMI 4.0 and Transformation ROI |
+
 ## Project layout
 
 ```
-index.html            home page (cards, search, complexity summary)
-practicals/*.html     one generated page per practical
-programs/*.py         the Python programs (shown on the pages)
+index.html            chooser: Advanced Algorithms Lab / IDT Lab
+aa/index.html         Advanced Algorithms home (cards, search, complexity summary)
+aa/practicals/*.html  one generated page per algorithm practical
+idt/index.html        IDT home (cards, search, headline results)
+idt/practicals/*.html one generated page per IDT practical
+practicals/*.html     redirects from the first version's URLs
+programs/*.py         the Python programs (shown on the pages) + all-programs zip
 assets/style.css      styles (no external fonts or libraries)
 assets/app.js         copy-code button and search filter
-tools/content.py      page text: aim, theory, examples, complexity, viva
+tools/content.py      Advanced Algorithms text: aim, theory, examples, complexity, viva
+tools/content_idt.py  IDT text: aim, concepts, examples, key results, top 10 viva Q&A
 tools/build.py        builds the HTML; runs each program and checks its output
 tools/test_site.py    runs all programs and checks every link
 ```
 
 ## Editing
 
-1. Change text in `tools/content.py` or code in `programs/`.
+1. Change text in `tools/content.py` / `tools/content_idt.py`, or code in `programs/`.
 2. Rebuild: `python3 tools/build.py`
    The build runs every program and **stops if the output differs from the manual's expected output**.
    Each page shows the output from that real run.
-3. Test: `python3 tools/test_site.py`
+3. Test: `python3 tools/test_site.py` (runs all programs, checks every IDT page has 10 viva questions, checks every link)
 4. Commit and push. GitHub Pages serves the files from the `main` branch.
 
 Syntax highlighting is done at build time with Python's `tokenize` module, so the site loads no JavaScript libraries.

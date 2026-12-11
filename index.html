@@ -3,144 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Advanced Algorithms Lab</title>
-<meta name="description" content="Advanced Algorithms Lab practical code and viva revision: 10 experiments with theory, examples, Python programs and complexity.">
+<title>Lab Practical Revision</title>
+<meta name="description" content="Practical exam and viva revision: Advanced Algorithms Lab and Industry 4.0 and Digital Transformation Lab.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ELAB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <h1>Advanced Algorithms Lab</h1>
-    <p class="sub">Practical Code &amp; Viva Revision</p>
-    <p class="hero-note">10 experiments from the lab manual · Aim · Theory · Example · Python program · Complexity · Viva</p>
+    <h1>Lab Practical Revision</h1>
+    <p class="sub">Choose your lab</p>
   </div>
 </header>
 <main class="wrap">
-  <div class="search-row">
-    <label for="q" class="sr-only">Search practicals</label>
-    <input id="q" type="search" placeholder="Search practicals… e.g. sort, greedy, MST, 7" autocomplete="off">
-    <span id="count" class="count" aria-live="polite">11 practicals</span>
+  <div class="labs">
+  <a class="lab" href="aa/index.html">
+    <span class="lab-n">AA</span>
+    <strong>Advanced Algorithms Lab</strong>
+    <span class="lab-sub">Practical Code &amp; Viva Revision</span>
+    <span class="lab-lines">10 experiments (11 pages) · sorting, greedy, DP · Python programs with Copy &amp; Download</span>
+    <span class="lab-go">Open →</span>
+  </a><a class="lab" href="idt/index.html">
+    <span class="lab-n">IDT</span>
+    <strong>Industry 4.0 and Digital Transformation Lab</strong>
+    <span class="lab-sub">Concepts, Key Results &amp; Viva Revision</span>
+    <span class="lab-lines">8 practicals · IIoT, PLC, ML, digital twin, edge, blockchain, OEE, RAMI 4.0 · Top 10 viva Q&amp;A each</span>
+    <span class="lab-go">Open →</span>
+  </a>
   </div>
-  <p class="dl-all"><a class="dl-btn" href="programs/advanced-algorithms-lab-programs.zip" download>Download all programs (.zip)</a>
-  <span>Every practical page also has <b>Copy Code</b> and <b>Download .py</b> buttons.</span></p>
-  <p class="manual-note"><strong>Manual structure:</strong> the manual has 10 experiments. Experiment 1 has two parts
-  (1A Merge Sort, 1B Insertion Sort), so there are 11 practical pages. Experiment 5 repeats Insertion Sort and Experiment 9
-  uses Merge Sort as its divide and conquer example, because the syllabus lists them as separate questions.</p>
-  <div id="grid" class="grid">
-<a class="pcard" href="practicals/exp01a-merge-sort.html" data-search="1a exp experiment merge sort divide and conquer merge sort divide conquer recursion stable">
-  <span class="pnum">1A</span>
-  <span class="pbody">
-    <small>Experiment 1 · Part A</small>
-    <strong>Merge Sort</strong>
-    <span class="pblurb">Split into halves, sort recursively, merge.</span>
-    <span class="tag tag-divide-and-conquer">Divide and Conquer</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp01b-insertion-sort.html" data-search="1b exp experiment insertion sort incremental insertion sort incremental decrease conquer stable adaptive in-place">
-  <span class="pnum">1B</span>
-  <span class="pbody">
-    <small>Experiment 1 · Part B</small>
-    <strong>Insertion Sort</strong>
-    <span class="pblurb">Insert each key into the sorted prefix.</span>
-    <span class="tag tag-incremental">Incremental</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp02-prims-algorithm.html" data-search="2 exp experiment prim&#x27;s algorithm greedy prim prims mst minimum spanning tree greedy heap priority queue graph">
-  <span class="pnum">2</span>
-  <span class="pbody">
-    <small>Experiment 2</small>
-    <strong>Prim's Algorithm</strong>
-    <span class="pblurb">Grow one MST from a start vertex using a min-heap.</span>
-    <span class="tag tag-greedy">Greedy</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp03-kruskals-algorithm.html" data-search="3 exp experiment kruskal&#x27;s algorithm greedy kruskal kruskals mst minimum spanning tree greedy union find disjoint set dsu cycle">
-  <span class="pnum">3</span>
-  <span class="pbody">
-    <small>Experiment 3</small>
-    <strong>Kruskal's Algorithm</strong>
-    <span class="pblurb">Sort edges, add cheapest that forms no cycle (union–find).</span>
-    <span class="tag tag-greedy">Greedy</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp04-dijkstras-algorithm.html" data-search="4 exp experiment dijkstra&#x27;s algorithm greedy dijkstra dijkstras shortest path single source greedy relaxation graph">
-  <span class="pnum">4</span>
-  <span class="pbody">
-    <small>Experiment 4</small>
-    <strong>Dijkstra's Algorithm</strong>
-    <span class="pblurb">Single-source shortest paths, non-negative weights.</span>
-    <span class="tag tag-greedy">Greedy</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp05-insertion-sort.html" data-search="5 exp experiment insertion sort incremental insertion sort incremental stable adaptive in-place repeat">
-  <span class="pnum">5</span>
-  <span class="pbody">
-    <small>Experiment 5</small>
-    <strong>Insertion Sort</strong>
-    <span class="pblurb">Repeat of 1B, listed separately in the syllabus.</span>
-    <span class="tag tag-incremental">Incremental</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp06-selection-sort.html" data-search="6 exp experiment selection sort incremental selection sort minimum swap in-place not stable">
-  <span class="pnum">6</span>
-  <span class="pbody">
-    <small>Experiment 6</small>
-    <strong>Selection Sort</strong>
-    <span class="pblurb">Select the minimum, swap it to the front.</span>
-    <span class="tag tag-incremental">Incremental</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp07-job-sequencing.html" data-search="7 exp experiment job sequencing with deadlines greedy job sequencing deadlines profit greedy scheduling slots">
-  <span class="pnum">7</span>
-  <span class="pbody">
-    <small>Experiment 7</small>
-    <strong>Job Sequencing with Deadlines</strong>
-    <span class="pblurb">Highest profit first, latest free slot before deadline.</span>
-    <span class="tag tag-greedy">Greedy</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp08-knapsack-01.html" data-search="8 exp experiment 0/1 knapsack dynamic programming 0/1 knapsack 01 knapsack dynamic programming dp table optimal substructure">
-  <span class="pnum">8</span>
-  <span class="pbody">
-    <small>Experiment 8</small>
-    <strong>0/1 Knapsack</strong>
-    <span class="pblurb">DP table: skip or take each item.</span>
-    <span class="tag tag-dynamic-programming">Dynamic Programming</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp09-divide-and-conquer.html" data-search="9 exp experiment divide and conquer (merge sort) divide and conquer divide and conquer merge sort master theorem recursion">
-  <span class="pnum">9</span>
-  <span class="pbody">
-    <small>Experiment 9</small>
-    <strong>Divide and Conquer (Merge Sort)</strong>
-    <span class="pblurb">D&C paradigm, implemented with Merge Sort.</span>
-    <span class="tag tag-divide-and-conquer">Divide and Conquer</span>
-  </span>
-</a>
-<a class="pcard" href="practicals/exp10-quick-sort.html" data-search="10 exp experiment quick sort divide and conquer quick sort quicksort partition pivot lomuto divide conquer in-place">
-  <span class="pnum">10</span>
-  <span class="pbody">
-    <small>Experiment 10</small>
-    <strong>Quick Sort</strong>
-    <span class="pblurb">Lomuto partition around the last element.</span>
-    <span class="tag tag-divide-and-conquer">Divide and Conquer</span>
-  </span>
-</a>
-  </div>
-  <p id="empty" class="empty" hidden>No practical matches your search.</p>
-
-  <section class="card summary">
-    <h2>Complexity at a glance</h2>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>Exp</th><th>Algorithm</th><th>Type</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead>
-      <tbody><tr><td><a href="practicals/exp01a-merge-sort.html">1A</a></td><td>Merge Sort</td><td>Divide and Conquer</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td></tr><tr><td><a href="practicals/exp01b-insertion-sort.html">1B</a></td><td>Insertion Sort</td><td>Incremental</td><td><code>O(n)</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td></tr><tr><td><a href="practicals/exp02-prims-algorithm.html">2</a></td><td>Prim's Algorithm</td><td>Greedy</td><td><code>O(E log V)</code></td><td><code>O(E log V)</code></td><td><code>O(E log V)</code></td><td><code>O(V + E)</code></td></tr><tr><td><a href="practicals/exp03-kruskals-algorithm.html">3</a></td><td>Kruskal's Algorithm</td><td>Greedy</td><td><code>O(E log E)</code></td><td><code>O(E log E)</code></td><td><code>O(E log E)</code></td><td><code>O(V + E)</code></td></tr><tr><td><a href="practicals/exp04-dijkstras-algorithm.html">4</a></td><td>Dijkstra's Algorithm</td><td>Greedy</td><td><code>O(V²)</code></td><td><code>O(V²)</code></td><td><code>O(V²)</code></td><td><code>O(V)</code></td></tr><tr><td><a href="practicals/exp05-insertion-sort.html">5</a></td><td>Insertion Sort</td><td>Incremental</td><td><code>O(n)</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td></tr><tr><td><a href="practicals/exp06-selection-sort.html">6</a></td><td>Selection Sort</td><td>Incremental</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td></tr><tr><td><a href="practicals/exp07-job-sequencing.html">7</a></td><td>Job Sequencing with Deadlines</td><td>Greedy</td><td><code>O(n log n + n·d)</code></td><td><code>O(n log n + n·d)</code></td><td><code>O(n log n + n·d)</code></td><td><code>O(d)</code></td></tr><tr><td><a href="practicals/exp08-knapsack-01.html">8</a></td><td>0/1 Knapsack</td><td>Dynamic Programming</td><td><code>O(n·W)</code></td><td><code>O(n·W)</code></td><td><code>O(n·W)</code></td><td><code>O(n·W)</code></td></tr><tr><td><a href="practicals/exp09-divide-and-conquer.html">9</a></td><td>Divide and Conquer (Merge Sort)</td><td>Divide and Conquer</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td></tr><tr><td><a href="practicals/exp10-quick-sort.html">10</a></td><td>Quick Sort</td><td>Divide and Conquer</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n²)</code></td><td><code>O(log n) avg, O(n) worst</code></td></tr></tbody>
-    </table></div>
-  </section>
 </main>
-<footer class="foot"><div class="wrap">Advanced Algorithms Lab · Practical Code &amp; Viva Revision ·
-Content based on the LP-I Advanced Algorithms lab manual.</div></footer>
+<footer class="foot"><div class="wrap">Lab Practical Revision · Advanced Algorithms Lab · Industry 4.0 and Digital Transformation Lab</div></footer>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

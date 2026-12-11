@@ -3,7 +3,8 @@
 Usage:  python3 tools/test_site.py
   1. runs each program in programs/ and compares stdout with the manual's output
   2. checks that each program uses no built-in sort for the algorithm it implements
-  3. checks that every local link / asset in the HTML pages exists
+  3. checks that every IDT practical page exists with exactly 10 viva questions
+  4. checks that every local link / asset in all HTML pages exists
 """
 import ast
 import re
@@ -27,7 +28,7 @@ for p in PRACTICALS:
     if any(k in path.name for k in SORT_PROGRAMS) and re.search(r"\bsorted\(|\.sort\(", src):
         ok = False
         print(f"  {path.name}: uses built-in sorting")
-    html_file = ROOT / "practicals" / f'{p["slug"]}.html'
+    html_file = ROOT / "aa" / "practicals" / f'{p["slug"]}.html'
     if not html_file.exists():
         ok = False
         print(f"  missing page {html_file.name}")
@@ -36,7 +37,13 @@ for p in PRACTICALS:
         fail += 1
         print(res.stdout, res.stderr)
 
-pages = [ROOT / "index.html", *sorted((ROOT / "practicals").glob("*.html"))]
+pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+import content_idt  # noqa: E402
+for p in content_idt.PRACTICALS:
+    page = ROOT / "idt" / "practicals" / f'{p["slug"]}.html'
+    if not page.exists() or len(p["viva"]) != 10:
+        fail += 1
+        print(f"FAIL IDT page {p['slug']}: missing or not 10 viva questions")
 for page in pages:
     text = page.read_text()
     for ref in re.findall(r'(?:href|src)="([^"#:]+)(?:#[^"]*)?"', text):

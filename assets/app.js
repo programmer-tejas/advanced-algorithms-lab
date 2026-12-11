@@ -38,6 +38,21 @@
     });
   });
 
+  // IDT self-test: hide answers, tap a question to reveal its answer
+  document.querySelectorAll(".toggle-ans").forEach(function (btn) {
+    var list = btn.closest("section").querySelector(".qa-list");
+    btn.addEventListener("click", function () {
+      var hide = list.classList.toggle("hide");
+      list.querySelectorAll(".qa.show").forEach(function (li) { li.classList.remove("show"); });
+      btn.textContent = hide ? "Show all answers" : "Hide answers (self-test)";
+      btn.setAttribute("aria-pressed", hide ? "true" : "false");
+    });
+    list.addEventListener("click", function (e) {
+      var li = e.target.closest(".qa");
+      if (li && list.classList.contains("hide")) li.classList.toggle("show");
+    });
+  });
+
   var q = document.getElementById("q");
   if (!q) return;
   var cards = Array.prototype.slice.call(document.querySelectorAll(".pcard"));
