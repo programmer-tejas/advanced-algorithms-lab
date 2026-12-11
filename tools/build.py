@@ -13,6 +13,7 @@ import keyword
 import subprocess
 import sys
 import tokenize
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -163,8 +164,8 @@ def practical_page(i, p, code, output):
       <div class="code-bar">
         <span>{p["program"]} · {lines} lines</span>
         <span class="code-actions">
-          <a href="../programs/{p["program"]}" download>Download .py</a>
           <button type="button" class="copy-btn" data-target="code">Copy Code</button>
+          <a class="dl-btn" href="../programs/{p["program"]}" download="{p["program"]}">Download .py</a>
         </span>
       </div>
       <pre class="code"><code id="code">{highlight(code)}</code></pre>
@@ -227,6 +228,8 @@ def index_page():
     <input id="q" type="search" placeholder="Search practicals… e.g. sort, greedy, MST, 7" autocomplete="off">
     <span id="count" class="count" aria-live="polite">{len(PRACTICALS)} practicals</span>
   </div>
+  <p class="dl-all"><a class="dl-btn" href="programs/advanced-algorithms-lab-programs.zip" download>Download all programs (.zip)</a>
+  <span>Every practical page also has <b>Copy Code</b> and <b>Download .py</b> buttons.</span></p>
   <p class="manual-note"><strong>Manual structure:</strong> the manual has 10 experiments. Experiment 1 has two parts
   (1A Merge Sort, 1B Insertion Sort), so there are 11 practical pages. Experiment 5 repeats Insertion Sort and Experiment 9
   uses Merge Sort as its divide and conquer example, because the syllabus lists them as separate questions.</p>
@@ -258,6 +261,13 @@ def main():
         code, output = run_program(p)
         (out_dir / f'{p["slug"]}.html').write_text(practical_page(i, p, code, output))
         print(f'ok  Exp {p["num"]:>3}  {p["title"]:<32} -> practicals/{p["slug"]}.html')
+    zpath = ROOT / "programs" / "advanced-algorithms-lab-programs.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in PRACTICALS:
+            info = zipfile.ZipInfo(p["program"], date_time=(2026, 1, 1, 0, 0, 0))  # fixed date: stable zip
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, (ROOT / "programs" / p["program"]).read_text())
+    print(f"ok  {zpath.relative_to(ROOT)}")
     (ROOT / "index.html").write_text(index_page())
     print("ok  index.html")
 

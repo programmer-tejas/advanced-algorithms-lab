@@ -146,9 +146,12 @@ pre.plain { font: .86rem/1.5 var(--mono); background: var(--code-bg); border: 1p
 .code-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px;
             background: #eef1f5; border-bottom: 1px solid var(--line); font: .8rem var(--mono); color: var(--muted); flex-wrap: wrap; }
 .code-actions { display: flex; gap: 10px; align-items: center; }
-.code-actions a { font-family: var(--sans); font-size: .85rem; text-decoration: none; }
 .copy-btn { font: 600 .85rem var(--sans); padding: 6px 14px; border: 0; border-radius: 7px; background: var(--accent); color: #fff; cursor: pointer; }
 .copy-btn:hover { background: #1e40af; }
+.dl-btn { display: inline-block; font: 600 .85rem var(--sans); padding: 5px 13px; border: 1px solid var(--accent); border-radius: 7px;
+          background: #fff; color: var(--accent); text-decoration: none; }
+.dl-btn:hover { background: var(--accent-soft); }
+.dl-all { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; font-size: .88rem; color: var(--muted); }
 .copy-btn.copied { background: var(--ok); }
 pre.code { margin: 0; padding: 14px 16px; overflow-x: auto; font: .9rem/1.55 var(--mono); tab-size: 4; }
 pre.code code { background: none; padding: 0; font-size: inherit; }

@@ -6,7 +6,7 @@ Each practical has its own page with:
 - **Aim**
 - **Theory / definition**
 - **A small worked example**, step by step
-- **A short Python program** you can copy and run
+- **A short Python program** with **Copy Code** and **Download .py** buttons (or download all as a .zip from the home page)
 - **Complexity analysis**: best, average and worst case, plus space
 - **Important viva points**
 
